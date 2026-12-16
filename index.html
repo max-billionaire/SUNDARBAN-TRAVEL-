@@ -1,4 +1,12 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102b20"><meta name="description" content="Sundarban Travel — boat trips, STR and SBR tour packages, river stays, hotels and Sundarban shop from Jharkhali."><title>SUNDARBAN TRAVEL | Explore the Sundarbans</title><style>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b20">
+<meta name="description" content="Discover Sundarban boat trips, stays and tour packages from Jharkhali, West Bengal.">
+<title>SUNDARBAN TRAVEL | Discover The Sundarban</title>
+<style>
 :root{--forest:#102b20;--forest2:#183b2c;--gold:#d9b66b;--cream:#f5f1e7;--ink:#17251d;--muted:#65736a}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:85px}
@@ -75,12 +83,6 @@ body{background:#102b20}
 #river-journey{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#102b20;isolation:isolate}
 .river-scene{position:absolute;inset:-3%;opacity:0;transform:scale(1.08);transition:opacity 1.25s ease,transform 7s ease;background-position:center;background-size:cover;background-repeat:no-repeat;filter:saturate(.88) contrast(1.04)}
 .river-scene.is-active{opacity:1;transform:scale(1.015)}
-/* Real wildlife footage: full-scene video layers scrub directly with page scroll. */
-.animal-footage{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;filter:brightness(.76) saturate(.92);transition:opacity .45s ease;z-index:1}
-.animal-footage.is-active{opacity:.92}
-#river-journey .river-vignette{z-index:2}
-#river-journey .river-mist,#river-journey .river-water,#river-journey .river-boat,#river-journey .journey-progress,#river-journey .journey-caption{z-index:3}
-@media(max-width:640px){.animal-footage{object-position:center center}}
 .scene-river{background-image:linear-gradient(90deg,rgba(4,22,15,.48),rgba(4,22,15,.1)),url('https://commons.wikimedia.org/wiki/Special:FilePath/Mangrove%20and%20river%20in%20Sundarbans.JPG')}
 .scene-tiger{background-image:linear-gradient(90deg,rgba(4,22,15,.56),rgba(4,22,15,.2)),url('https://commons.wikimedia.org/wiki/Special:FilePath/Sundarban%20mangrove%20forest%20flora%20fauna2.jpg')}
 .scene-boat{background-image:linear-gradient(90deg,rgba(4,22,15,.5),rgba(4,22,15,.15)),url('https://commons.wikimedia.org/wiki/Special:FilePath/Boats%20in%20Sundarban%20%28West%20Bengal%29%2001.jpg')}
@@ -120,455 +122,198 @@ footer{background:rgba(5,22,15,.96)}
 @media(max-width:640px){.journey-caption{right:5%;bottom:14px}.journey-progress{right:9px;height:90px}.river-water{height:34%;bottom:-1%}.river-boat{width:150px;bottom:8%;left:55%}.section-head{padding:18px 16px}.detail-card{padding:22px}}
 @media(prefers-reduced-motion:reduce){.river-scene,.river-boat,.river-current,.river-mist{transition:none!important;animation:none!important}}
 
-
-/* ===== GLASS RIVER JOURNEY DESIGN ===== */
-#river-journey{background:#102b20}
-#river3d{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
-#river-journey .river-scene{z-index:1;opacity:.13!important;mix-blend-mode:screen}
-#river-journey .river-scene.is-active{opacity:.2!important}
-#river-journey .animal-footage{z-index:2;opacity:0;filter:brightness(.76) saturate(.92);object-position:center}
-#river-journey .animal-footage.is-active{opacity:.88}
-#river-journey .river-vignette{z-index:3;background:linear-gradient(180deg,rgba(3,17,12,.46),transparent 28%,rgba(3,17,12,.24) 62%,rgba(3,17,12,.66)),linear-gradient(90deg,rgba(3,17,12,.34),transparent 75%)}
-#river-journey .river-mist{z-index:4}
-#river-journey .river-water,#river-journey .river-boat{display:none!important}
-#river-journey .journey-progress,#river-journey .journey-caption{z-index:5}
-body{background:#081b16;color:#f5f4ed}
-main,footer{position:relative;z-index:2}
-.topbar{position:fixed;background:linear-gradient(180deg,rgba(4,18,13,.86),rgba(4,18,13,.12));backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
-.brand{color:#fff}
-nav a{color:#f5f4ed}
-nav .book{border-radius:999px;box-shadow:0 8px 25px rgba(217,182,107,.22)}
-.hero{min-height:760px;background:transparent!important}
-.hero:before{background:linear-gradient(90deg,rgba(4,20,14,.66),rgba(4,20,14,.08))!important}
-.hero:after{background:linear-gradient(transparent,rgba(4,18,13,.25))!important}
-.hero h1 em{color:#e5c47b}
-.section{background:transparent!important}
-.section-head{
-  color:#fff!important;text-align:left;max-width:900px;margin:0 auto 42px;
-  padding:clamp(22px,3.2vw,38px);
-  background:linear-gradient(135deg,rgba(12,43,33,.72),rgba(13,37,31,.48));
-  border:1px solid rgba(235,221,184,.28);border-radius:22px;
-  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-  box-shadow:0 24px 70px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.12)
-}
-.section-head .eyebrow,.eyebrow{color:#e5c47b}
-.section h2,.section-head h2{color:#fff}
-.section-head p{color:#e0e8df}
-.cards{gap:22px}
-.card{
-  min-height:340px;border-radius:20px;border:1px solid rgba(245,232,198,.28);
-  box-shadow:0 24px 60px rgba(0,0,0,.32);isolation:isolate;
-  transition:transform .65s cubic-bezier(.2,.7,.2,1),border-color .4s,box-shadow .4s
-}
-.card:hover{transform:translateY(-9px) scale(1.012);border-color:rgba(229,196,123,.75);box-shadow:0 30px 70px rgba(0,0,0,.42)}
-.card img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1);filter:saturate(.86)}
-.card:hover img{transform:scale(1.07)}
-.card:after{background:linear-gradient(180deg,rgba(4,20,14,.04) 5%,rgba(4,20,14,.3) 42%,rgba(4,20,14,.9) 100%)}
-.card-copy{left:18px;right:18px;bottom:18px;padding:18px 18px 16px;border:1px solid rgba(255,255,255,.2);border-radius:15px;background:rgba(9,32,25,.56);backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px)}
-.card h3{color:#fff}
-.card .open-detail{color:#f0d18a;border-bottom-color:#d9b66b}
-.detail-section{background:transparent!important}
-.detail-grid{gap:22px}
-.detail-card{
-  color:#fff;background:linear-gradient(145deg,rgba(15,53,41,.76),rgba(9,31,26,.62));
-  border:1px solid rgba(235,221,184,.25);border-radius:20px;padding:30px;
-  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-  box-shadow:0 22px 58px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.1)
-}
-.detail-card h3{color:#f4e5bd}
-.detail-card p,.detail-card li{color:#e0e8df}
-.detail-card .notice{color:#f0e1bd!important;background:rgba(217,182,107,.12);border-left:3px solid #d9b66b;border-radius:4px}
-.price-table td{color:#f4f1e7;border-bottom-color:rgba(255,255,255,.15)}
-.price-table td:last-child{color:#f0d18a}
-.btn{border-radius:999px;transition:transform .25s,box-shadow .25s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(217,182,107,.22)}
-.custom{background:linear-gradient(135deg,rgba(12,43,33,.78),rgba(7,27,22,.74))!important;border:1px solid rgba(235,221,184,.22);border-radius:24px;margin:36px 5%;padding:clamp(30px,5vw,70px);backdrop-filter:blur(18px);box-shadow:0 24px 70px rgba(0,0,0,.25)}
-.custom h2{color:#fff}
-.custom p{color:#e0e8df}
-.contact{background:transparent!important}
-.contact-panel{background:linear-gradient(135deg,rgba(12,43,33,.82),rgba(7,27,22,.78));border:1px solid rgba(229,196,123,.42);border-radius:24px;backdrop-filter:blur(20px);box-shadow:0 28px 80px rgba(0,0,0,.35)}
-footer{background:rgba(4,17,13,.94);border-top:1px solid rgba(255,255,255,.12)}
-/* Scroll reveal: cards and option panels enter and leave in both directions. */
-body.has-reveal .section-head,body.has-reveal .card,body.has-reveal .detail-card,body.has-reveal .contact-panel{
-  opacity:0;transform:translateY(42px) scale(.985);
-  transition:opacity .85s ease,transform .95s cubic-bezier(.2,.7,.2,1)
-}
-body.has-reveal .is-revealed{opacity:1;transform:translateY(0) scale(1)}
-body.has-reveal .cards .card:nth-child(2),body.has-reveal .detail-grid .detail-card:nth-child(2){transition-delay:.08s}
-body.has-reveal .cards .card:nth-child(3),body.has-reveal .detail-grid .detail-card:nth-child(3){transition-delay:.16s}
-body.has-reveal .cards .card:nth-child(4),body.has-reveal .detail-grid .detail-card:nth-child(4){transition-delay:.24s}
-@media(max-width:640px){
- .topbar{position:absolute}
- .section-head{text-align:left;border-radius:18px}
- .card{min-height:300px}
- .custom{margin:20px 4%;padding:28px 22px;border-radius:20px}
- .detail-card{padding:23px}
-}
-@media(prefers-reduced-motion:reduce){
- body.has-reveal .section-head,body.has-reveal .card,body.has-reveal .detail-card,body.has-reveal .contact-panel{opacity:1;transform:none;transition:none}
-}
-
-
-/* ===== VISIBILITY FIX: smaller cards + clearer river/wildlife layers ===== */
-.section{padding:clamp(54px,6vw,76px) 6%}
-.section-head{max-width:760px;margin-bottom:28px;padding:20px 26px;background:linear-gradient(135deg,rgba(12,43,33,.48),rgba(13,37,31,.28));backdrop-filter:blur(11px);-webkit-backdrop-filter:blur(11px)}
-.cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.card{min-height:245px;height:clamp(210px,23vw,270px);border-radius:17px;background:rgba(10,37,28,.28);box-shadow:0 14px 34px rgba(0,0,0,.2)}
-.card img{opacity:.38;filter:saturate(.78) brightness(.82);transition:opacity .5s,transform 1s}
-.card:hover img{opacity:.52}
-.card:after{background:linear-gradient(180deg,rgba(4,20,14,.02) 0%,rgba(4,20,14,.14) 38%,rgba(4,20,14,.62) 100%)}
-.card-copy{background:rgba(7,29,23,.38);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:13px 14px;border-color:rgba(255,255,255,.16)}
-.card h3{font-size:clamp(19px,2vw,24px)}
-.detail-grid{gap:16px}
-.detail-card{padding:23px;background:linear-gradient(145deg,rgba(15,53,41,.53),rgba(9,31,26,.38));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.custom{margin:22px 4%;padding:clamp(26px,4vw,52px);background:linear-gradient(135deg,rgba(12,43,33,.58),rgba(7,27,22,.5))!important}
-.contact-panel{background:linear-gradient(135deg,rgba(12,43,33,.62),rgba(7,27,22,.56))}
-/* Keep the journey canvas and animal footage visible through the lighter glass surfaces. */
-#river-journey .animal-footage{opacity:0;filter:brightness(.88) saturate(.9)}
-#river-journey .animal-footage.is-active{opacity:.78}
-@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card{height:250px;min-height:220px}}
-@media(max-width:640px){
- .section{padding:54px 5%}
- .section-head{padding:17px 18px;margin-bottom:20px}
- .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
- .card{height:205px;min-height:190px;border-radius:14px}
- .card-copy{left:9px;right:9px;bottom:9px;padding:10px;border-radius:11px}
- .card h3{font-size:17px}
- .card-copy span{font-size:8px;letter-spacing:1px}
- .detail-card{padding:19px}
-}
-
-
-/* Detail sub-tabs and complete information panels */
-.detail-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:24px auto 4px;max-width:1100px}
-.detail-tabs a{display:inline-flex;align-items:center;justify-content:center;padding:11px 17px;border:1px solid rgba(229,196,123,.48);border-radius:999px;background:rgba(8,34,26,.48);color:#f4e8c9;font-size:11px;letter-spacing:.7px;text-transform:uppercase;backdrop-filter:blur(12px);transition:background .25s,border-color .25s,transform .25s}
-.detail-tabs a:hover{background:rgba(217,182,107,.2);border-color:#e5c47b;transform:translateY(-2px)}
-.detail-card ul{margin:14px 0 18px;padding-left:20px}
-.detail-card li{margin:7px 0}
-.detail-card .btn{margin-top:14px}
-.detail-card{scroll-margin-top:100px}
-section[id]{scroll-margin-top:90px}
-@media(max-width:640px){.detail-tabs{justify-content:flex-start;gap:7px}.detail-tabs a{font-size:9px;padding:9px 11px}.detail-card{scroll-margin-top:78px}}
-
-
-/* V4 structure: compact glass cards, clear layered scenery, responsive detail panels */
-:root{--gold:#e4c47b}
-main{z-index:3!important}
-#river-journey{z-index:0!important}
-.topbar{z-index:30!important;position:fixed!important}
-.section{padding:clamp(48px,5.5vw,72px) 5.5%!important}
-.section-head{margin-bottom:26px!important;padding:22px 25px!important;background:rgba(8,34,26,.44)!important;border:1px solid rgba(235,221,184,.25)!important}
-.section-head h2{font-size:clamp(30px,4.5vw,48px)!important}
-.cards{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}
-.card{height:clamp(190px,21vw,245px)!important;min-height:190px!important;border-radius:16px!important;border:1px solid rgba(235,221,184,.32)!important}
-.card img{opacity:.58!important;filter:brightness(.88) saturate(.82)!important}
-.card:after{background:linear-gradient(180deg,rgba(4,20,14,.02),rgba(4,20,14,.12) 36%,rgba(4,20,14,.76))!important}
-.card-copy{background:rgba(7,29,23,.42)!important;padding:12px 14px!important;left:12px!important;right:12px!important;bottom:12px!important}
-.card h3{font-size:clamp(18px,1.8vw,23px)!important}
-.detail-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px!important}
-.detail-card{padding:22px!important;background:rgba(7,34,26,.57)!important;border:1px solid rgba(235,221,184,.26)!important;backdrop-filter:blur(13px)!important}
-.detail-card h3{color:#f4e5bd!important;font-size:24px!important}
-.detail-card p,.detail-card li,.detail-card label{color:#e6eee7!important}
-.detail-card ul{padding-left:19px}
-.detail-card .notice{background:rgba(217,182,107,.12)!important;color:#f0e1bd!important}
-.detail-tabs{justify-content:flex-start!important}
-.detail-tabs a{font-size:10px!important}
-.section-head p{color:#e2eae3!important}
-.glass-panel{background:rgba(7,34,26,.48);border:1px solid rgba(235,221,184,.28);border-radius:20px;padding:clamp(20px,3vw,32px);backdrop-filter:blur(14px);box-shadow:0 18px 55px rgba(0,0,0,.2)}
-.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.form-field{display:flex;flex-direction:column;gap:6px;color:#f1e8d2;font-size:12px;letter-spacing:.3px}
-.form-field input,.form-field select,.form-field textarea{width:100%;border:1px solid rgba(229,196,123,.34);border-radius:10px;padding:12px 13px;background:rgba(255,255,255,.94);color:#183328;font:14px Arial;min-height:44px}
-.form-field textarea{min-height:88px;resize:vertical}
-.form-field.full{grid-column:1/-1}
-.form-note{font-size:12px;color:#dce7dd;line-height:1.7}
-.rate-highlight{color:#f2d58f;font-weight:bold}
-.package-duration{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.package-duration span{border:1px solid rgba(229,196,123,.35);border-radius:99px;padding:8px 12px;background:rgba(255,255,255,.07);font-size:11px;color:#f5e9cc}
-.shop-products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.shop-product{border-radius:16px;overflow:hidden;background:rgba(7,34,26,.55);border:1px solid rgba(235,221,184,.25)}
-.shop-product img{width:100%;height:175px;object-fit:cover;display:block}
-.shop-product div{padding:17px}
-.route-placeholder{border:1px dashed rgba(229,196,123,.5);border-radius:12px;padding:16px;color:#f0e5c8;background:rgba(255,255,255,.045);font-size:13px;line-height:1.7}
-.small-muted{font-size:12px;color:#d8e1d8;line-height:1.7}
-.primary-submit{border:0;cursor:pointer;font-family:Arial}
-#booking{scroll-margin-top:95px}
-@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}.detail-grid{grid-template-columns:1fr}}
-@media(max-width:640px){.topbar{padding:12px 4%!important}.brand{font-size:15px!important}.cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.card{height:185px!important;min-height:175px!important}.card-copy{left:8px!important;right:8px!important;bottom:8px!important;padding:9px!important}.card h3{font-size:16px!important}.card-copy span{font-size:8px!important}.form-grid,.shop-products{grid-template-columns:1fr}.section{padding:48px 4.5%!important}.section-head{padding:18px!important}.detail-card{padding:18px!important}.menu-toggle{display:block!important}#main-nav{display:none;position:absolute;top:66px;left:4%;right:4%;padding:12px;background:rgba(5,24,17,.97);border:1px solid rgba(229,196,123,.28);border-radius:14px;flex-direction:column;gap:0}#main-nav.open{display:flex}#main-nav a{padding:13px;border-bottom:1px solid rgba(255,255,255,.1)}#main-nav .book{margin-top:8px;text-align:center}}
-
-/* ===== SUNDARBAN REDESIGN: sketch-led layout + reversible scroll motion ===== */
-:root{--forest:#082b20;--forest2:#164a36;--gold:#d9b66b;--cream:#f4f1e8;--ink:#17251d}
-html{scroll-behavior:smooth;scroll-padding-top:90px} body{background:#f4f1e8;color:#17251d;overflow-x:hidden}
-.topbar{position:absolute;background:linear-gradient(180deg,rgba(3,20,14,.86),transparent);padding:22px 5.5%}
-.hero{min-height:720px;height:94vh;max-height:920px;background:#102b20!important}
-.hero:before{background:linear-gradient(90deg,rgba(3,22,15,.78),rgba(3,22,15,.22)),url('https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=2200&q=88') center/cover!important}
-.hero-content{margin-left:8%;max-width:780px}.hero h1{font-size:clamp(52px,8vw,100px);text-transform:uppercase;letter-spacing:-2.5px}.hero h1 em{color:#e3c77f}.hero .eyebrow{letter-spacing:3px}
-.service-intro{position:relative;z-index:2;padding:88px 7% 100px;background:#f4f1e8}
-.section-head{background:transparent!important;backdrop-filter:none!important;box-shadow:none!important;border:0!important;padding:0!important;margin-bottom:42px}
-.section-head h2,.section h2{color:#0d3527}.section-head p{color:#65736a}
-.service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:1280px;margin:auto}
-.service-card{height:clamp(290px,34vw,440px);min-height:290px;position:relative;display:block;overflow:hidden;background:#183b2c;color:#fff;isolation:isolate;border-radius:3px;box-shadow:0 22px 50px rgba(5,29,19,.18);transform-style:preserve-3d;will-change:transform,opacity}
-.service-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s ease;z-index:-2}
-.service-card:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,22,15,.05) 15%,rgba(4,20,14,.9) 100%);z-index:-1}
-.service-card:hover img{transform:scale(1.055)}.card-number{position:absolute;top:22px;left:24px;font:12px Arial;letter-spacing:2px;color:#f0d48e;border:1px solid #f0d48e88;border-radius:50%;width:40px;height:40px;display:grid;place-items:center}
-.service-copy{position:absolute;left:28px;right:24px;bottom:28px}.service-copy small{display:block;color:#e3c77f;letter-spacing:2.5px;font-size:10px;margin-bottom:10px}.service-copy h3{font:clamp(27px,3vw,40px)/1.05 Georgia,serif;margin:0 0 18px}.card-link{font:10px Arial;letter-spacing:2px;border-bottom:1px solid #d9b66b;padding-bottom:7px}
-.light-sweep{position:absolute;top:-30%;bottom:-30%;left:-35%;width:18%;transform:rotate(18deg);background:linear-gradient(90deg,transparent,#fff7d055,transparent);opacity:0;pointer-events:none}.service-card.is-near .light-sweep{opacity:1;animation:sweep 3.2s ease-in-out infinite}
-.wave-line{position:absolute;right:-5%;bottom:18%;width:48%;height:28px;border-top:2px solid #d6eee5aa;border-radius:50%;filter:drop-shadow(0 0 7px #cdeee5);transform:rotate(-8deg)}.boat img{transform-origin:center}.boat.is-near img{animation:boatDrift 5s ease-in-out infinite alternate}
-.route-line{position:absolute;right:9%;top:45%;width:32%;height:26%;border:1px dashed #f0d48e;border-left:0;border-bottom:0;border-radius:0 80% 0 0;opacity:.75}.luxury:after{content:"";position:absolute;inset:12px;border:1px solid #e6c77b77;pointer-events:none}.gold-glow{position:absolute;right:-15%;top:-35%;width:55%;height:80%;background:radial-gradient(ellipse,#e7c77b42,transparent 68%);pointer-events:none}
-.feature-panel{position:relative;z-index:2;min-height:500px;display:grid;grid-template-columns:1fr 1fr;background:#0d3427;color:white;overflow:hidden}.feature-image{min-height:420px;overflow:hidden}.feature-image img{width:100%;height:100%;min-height:420px;object-fit:cover;display:block;transform:scale(1.04);transition:transform 1s ease}.feature-copy{padding:clamp(42px,7vw,100px);align-self:center}.feature-copy h2,.night-content h2,.shop-feature h2{font:clamp(36px,5vw,62px)/1.05 Georgia,serif;color:#fff;margin:18px 0}.feature-copy p,.night-content p,.shop-feature p{color:#d4e0d8;line-height:1.85;max-width:540px}.feature-copy .eyebrow,.night-content .eyebrow,.shop-feature .eyebrow{color:#e3c77f;letter-spacing:3px}
-.night-panel{position:relative;z-index:2;min-height:520px;overflow:hidden;display:flex;align-items:center;padding:80px 9%;color:white;background:radial-gradient(ellipse at 80% 70%,#1e5670 0%,transparent 42%),linear-gradient(120deg,#061624,#102d42 60%,#071724)}.night-panel:after{content:"";position:absolute;left:-5%;right:-5%;bottom:-75px;height:190px;background:repeating-linear-gradient(176deg,transparent 0 20px,#8fb8c322 21px 23px,transparent 24px 43px);opacity:.8;animation:waterMove 10s linear infinite}.night-stars{position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.8px),radial-gradient(#d7e7ff 1px,transparent 1.8px);background-size:93px 93px,151px 151px;background-position:10px 15px,50px 60px;opacity:.3}.night-content{position:relative;z-index:2;max-width:700px}.night-content h2 em{color:#e3c77f;font-weight:normal}.night-boat{position:absolute;right:9%;bottom:22%;font-size:clamp(18px,3vw,35px);color:#d9b66b;text-shadow:0 0 20px #e4b967;animation:boatDrift 5s ease-in-out infinite alternate;z-index:2}.night-boat span{display:block;text-align:center;font-size:12px;letter-spacing:12px;color:#ffe6a3}
-.photo-panel{background:#e8e5d9;color:#17251d}.photo-panel .feature-copy h2{color:#0d3527}.photo-panel .feature-copy p{color:#59665e}.photo-panel .feature-copy .btn{color:#173d2d;border-color:#9e8247}
-.shop-feature{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:50px;padding:90px 9%;background:#f4f1e8;overflow:hidden}.shop-feature h2{color:#0d3527}.shop-feature p{color:#59665e}.shop-feature-image{height:340px;overflow:hidden;box-shadow:0 20px 45px #1b352422}.shop-feature-image img{width:100%;height:100%;object-fit:cover}
-.gallery-section{position:relative;z-index:2;padding:90px 0 100px;background:#e8e5d9;overflow:hidden}.gallery-section .section-head{padding:0 7%!important}.gallery-track{display:flex;gap:18px;padding:8px 7% 24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin}.gallery-track figure{margin:0;flex:0 0 min(34vw,410px);height:300px;position:relative;overflow:hidden;scroll-snap-align:start;background:#153d2b}.gallery-track img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.gallery-track figure:hover img{transform:scale(1.06)}.gallery-track figcaption{position:absolute;left:18px;bottom:18px;color:white;font:20px Georgia,serif;text-shadow:0 2px 8px #000}
-.detail-section,.contact,.section:not(.hero){position:relative;z-index:2;background:#f4f1e8!important}.detail-section .section-head{background:transparent!important}.detail-card{background:#fff!important;backdrop-filter:none!important;box-shadow:0 12px 34px #102b2012!important;border:1px solid #e7e1d4}.custom{background:#0d3427!important}.contact-panel{background:#0d3427!important}footer{position:relative;z-index:2;background:#071c14}
-/* Scroll progress is reversible: cards move forward as they enter and retreat when scrolling upward. */
-.reveal-card,.reveal-panel{--reveal:0;opacity:calc(.18 + var(--reveal)*.82);transform:translate3d(0,calc((1 - var(--reveal))*42px),0) scale(calc(.92 + var(--reveal)*.08));will-change:transform,opacity}
-.reveal-panel{transform:translate3d(0,calc((1 - var(--reveal))*34px),0)}.reveal-panel.is-near .feature-image img{transform:scale(1)}
-@keyframes sweep{0%,100%{left:-35%}55%{left:125%}}@keyframes boatDrift{from{transform:translate3d(-5px,3px,0) rotate(-1deg)}to{transform:translate3d(7px,-5px,0) rotate(1deg)}}@keyframes waterMove{to{background-position:0 43px}}
-@media(max-width:760px){.topbar{padding:14px 5%}.hero{min-height:690px;height:90svh}.hero-content{margin:125px 6% 70px}.hero h1{font-size:clamp(48px,12vw,66px)}.service-intro{padding:68px 5% 76px}.service-grid{gap:13px}.service-card{height:300px;min-height:260px}.service-copy{left:17px;bottom:19px}.service-copy h3{font-size:25px}.card-number{left:16px;top:16px;width:34px;height:34px}.feature-panel{grid-template-columns:1fr}.feature-image,.feature-image img{min-height:270px;height:270px}.feature-copy{padding:42px 7% 55px}.night-panel{min-height:500px;padding:65px 7%}.night-boat{right:5%;bottom:14%;font-size:16px}.shop-feature{grid-template-columns:1fr;padding:68px 7%;gap:28px}.shop-feature-image{height:250px}.gallery-section{padding:68px 0}.gallery-track figure{flex-basis:78vw;height:240px}.section{padding:65px 5%}}
-@media(max-width:420px){.service-grid{gap:10px}.service-card{height:245px;min-height:245px}.service-copy h3{font-size:21px}.service-copy small{font-size:8px;letter-spacing:1.5px}.card-link{font-size:8px}.gallery-track figure{flex-basis:84vw}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal-card,.reveal-panel{opacity:1!important;transform:none!important}}
-
 </style>
-<style id="river-journey-final-overrides">
-#river-journey{z-index:0;pointer-events:none}#river3d{pointer-events:auto}
-main#home{position:relative;z-index:2}.topbar{z-index:20}
-.journey-stops{position:relative;z-index:2}
-.journey-stop{min-height:100vh;display:flex;align-items:flex-end;padding:clamp(24px,6vw,90px);position:relative;pointer-events:none}
-.journey-stop:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,20,15,.74),rgba(5,20,15,.18) 70%,transparent);pointer-events:none}
-.stop-copy{position:relative;max-width:560px;color:#fff;background:rgba(8,28,21,.58);border:1px solid rgba(217,182,107,.55);backdrop-filter:blur(8px);padding:clamp(20px,3vw,36px);border-radius:18px;pointer-events:auto}
-.stop-copy>span{font-size:12px;letter-spacing:.2em;color:#e4c47f}.stop-copy h2{font-size:clamp(30px,5vw,58px);line-height:1.02;margin:12px 0;color:#fff}.stop-copy p{color:#eee8d9;line-height:1.65}.stop-board-link{display:inline-flex;margin-top:12px;padding:13px 18px;border:1px solid #d9b66b;border-radius:4px;color:#f7e7c4;text-decoration:none;font-weight:700;letter-spacing:.06em}
-/* Keep the original detailed information and booking forms, but remove the old card-based journey menus. */
-/* removed: hid page content / blocked interaction *//* removed: hid page content / blocked interaction */
-/* removed: hid page content / blocked interaction */
-/* removed: hid page content / blocked interaction */
-body.show-detail main#home>.detail-section,body.show-detail main#home>#boat-trips,body.show-detail main#home>#hotel-details,body.show-detail main#home>#shop,body.show-detail main#home>#contact,body.show-detail main#home>#booking,body.show-detail main#home>#route-directory{display:block}
-body.show-detail .journey-stops,body.show-detail .hero{display:none}
-body.show-detail main#home>section{display:none!important}
-body.show-detail main#home>section.detail-active{display:block!important}
-@media(max-width:700px){.journey-stop{padding:20px 16px 34px;align-items:flex-end}.stop-copy{width:100%}.stop-copy h2{font-size:32px}}
-html{scroll-behavior:smooth}
-</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home" aria-label="Sundarban Travel home"><span class="brand-mark">✦</span><span>SUNDARBAN<br>TRAVEL</span></a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">MENU ☰</button>
+  <nav id="main-nav" aria-label="Main navigation">
+    <a href="#experience">Experience</a>
+    <a href="#packages">Package</a>
+    <a href="#contact">Contact</a>
+    <a class="book" href="#contact">Book Now</a>
+  </nav>
+</header>
 
-<style id="real-eight-ghat-scene">
-#river-journey{z-index:0!important;pointer-events:none;background:#071b1a}
-#river3d{pointer-events:auto!important;touch-action:pan-y;display:block}
-#river-journey .river-scene,#river-journey .river-water,#river-journey .river-boat{display:none!important}
-#river-journey .river-vignette{z-index:2;background:linear-gradient(180deg,rgba(3,17,12,.25),transparent 28%,rgba(3,17,12,.14) 62%,rgba(3,17,12,.48)),linear-gradient(90deg,rgba(3,17,12,.18),transparent 72%)}
-#river-journey .journey-progress,#river-journey .journey-caption{z-index:5}
-#river-journey .journey-caption{left:clamp(18px,4vw,55px);right:auto;bottom:clamp(70px,8vh,100px);max-width:min(540px,70vw);text-shadow:0 2px 18px #000}
-#river-journey .journey-caption strong{font-size:clamp(16px,2vw,25px);letter-spacing:.06em}
-#river-journey .journey-progress{left:clamp(18px,4vw,55px);right:clamp(18px,4vw,55px);bottom:32px}
-/* removed: hid page content / blocked interaction */
-main#home>.hero{pointer-events:auto}
-main#home>.hero{min-height:100vh;height:100vh;max-height:none;background:transparent}
-main#home>.hero:before{background:none!important;z-index:0}
-main#home>.hero:after{display:none}
-.journey-stops{position:relative;z-index:2;display:block}
-.journey-stop{height:112vh;min-height:112vh;max-height:none;padding:0;display:block;position:relative;pointer-events:none;background:transparent}
-.journey-stop:before{display:none}
-.journey-stop .stop-copy{display:none!important}.journey-stop{pointer-events:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:0}
-body{scrollbar-color:#b99558 #102b20}
-/* removed: hid page content / blocked interaction */
-.topbar{z-index:25}
-body.show-detail #river-journey{display:none}
-body.show-detail .journey-stops,body.show-detail .hero{display:none!important}
-body.show-detail main#home>section{display:none!important}
-body.show-detail main#home>section.detail-active{display:block!important}
-body.show-detail main#home>.detail-active{min-height:100vh;pointer-events:auto}
-.journey-back{display:inline-flex;margin:18px 0 26px;padding:12px 17px;border:1px solid #c9a96b;color:#76572b;background:#fffaf0;font-weight:700;letter-spacing:.08em;font-size:11px;text-decoration:none}
-@media(max-width:700px){#river-journey .journey-caption{max-width:88vw;bottom:66px}.journey-stop{height:112svh;min-height:112svh}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
 
-<style>
-/* SUNDARBAN TRAVEL — digital reception */
-.digital-reception{max-width:1100px;margin:0 auto;padding:clamp(24px,4vw,48px);border:1px solid rgba(224,190,119,.35);border-radius:24px;background:linear-gradient(145deg,rgba(9,39,29,.96),rgba(18,57,43,.94));color:#f8f3e7;box-shadow:0 25px 80px #06180f66}
-.digital-reception .eyebrow{color:#e7c77d;letter-spacing:3px}
-.digital-reception h2,.digital-reception h3{color:#fff5df}
-.reception-welcome{display:grid;grid-template-columns:110px 1fr;gap:20px;align-items:center;padding:20px;border:1px solid #d9b66b55;border-radius:18px;background:#ffffff0b;margin:22px 0}
-.reception-avatar{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:42px;background:radial-gradient(circle at 35% 25%,#f6dfb0,#a66c43 70%);box-shadow:0 8px 25px #0005}
-.reception-welcome p,.digital-reception p{color:#e0e7df;line-height:1.7}
-.reception-chat{display:grid;grid-template-columns:1fr;gap:12px;margin-top:20px}
-.reception-chat label{font-weight:700;color:#f1d99d}
-.reception-chat select,.reception-chat input{width:100%;padding:14px 15px;border-radius:12px;border:1px solid #d9b66b66;background:#f8f5ec;color:#183629;font:inherit}
-.reception-chat button{justify-self:start;border:0;border-radius:999px;padding:13px 22px;background:#d9b66b;color:#173426;font-weight:800;cursor:pointer}
-.reception-answer{min-height:64px;padding:16px;border-radius:14px;background:#f8f5ec;color:#183629;line-height:1.65}
-.reception-faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
-.reception-faq details{border:1px solid #d9b66b55;border-radius:12px;padding:13px 15px;background:#ffffff0a}
-.reception-faq summary{cursor:pointer;color:#f5dda6;font-weight:700}
-.reception-faq p{margin-bottom:0}
-@media(max-width:650px){.reception-welcome{grid-template-columns:1fr;text-align:center}.reception-avatar{margin:auto}.reception-faq{grid-template-columns:1fr}}
-</style>
-<style id="content-visibility-repair">
-/* Keep all planned page sections in the normal scroll flow. */
-main#home{pointer-events:auto!important;position:relative;z-index:3!important}
-main#home>section{visibility:visible}
-body:not(.show-detail) footer{display:block!important}
-</style>
-</head><body><header class="topbar"><a class="brand" href="#home" aria-label="Sundarban Travel home"><span class="brand-mark">✦</span><span>SUNDARBAN<br>TRAVEL</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">MENU ☰</button><nav id="main-nav" aria-label="Main navigation"><a href="#experience">EXPERIENCE</a><a href="#str-packages">PACKAGE</a><a href="#contact">CONTACT</a><a href="#import-sundarban">SHOP</a><a href="#gallery">GALLERY</a><a class="book" href="#booking">BOOK NOW</a></nav></header><!-- IMMERSIVE SUNDARBAN RIVER JOURNEY: fixed scenery follows the visitor's scroll -->
-<main id="home"><section class="hero journey-section" data-scene="river"><div class="hero-content"><div class="eyebrow">Jharkhali · Sundarbans · West Bengal</div><h1>Discover<br><em>The SUNDARBAN.</em></h1><p>Explore winding rivers, mangrove forests, memorable boat journeys and stays around the Sundarbans. Choose an experience, view the details and send your booking enquiry.</p><div class="actions"><a class="btn primary" href="#experience">Explore Experience ↓</a><a class="btn secondary" href="#experience">View Packages ↓</a></div></div><div class="scroll">SCROLL TO EXPLORE THE RIVER ↓</div></section>
-
-<section class="service-intro" id="experience">
- <div class="section-head"><div class="eyebrow">Choose your experience</div><h2>Explore the Sundarbans</h2><p>Four ways to begin your journey through the mangrove rivers.</p></div>
- <div class="service-grid">
-  <a class="service-card hotel reveal-card" href="#hotel-details"><img src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=1200&q=82" alt="Riverside resort stay" loading="lazy"><span class="card-number">01</span><div class="service-copy"><small>STAY AMONG NATURE</small><h3>Hotel &amp; Resort</h3><span class="card-link">EXPLORE STAYS ↗</span></div><i class="light-sweep"></i></a>
-  <a class="service-card boat reveal-card" href="#boat-trips"><img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=82" alt="Boat travelling on water" loading="lazy"><span class="card-number">02</span><div class="service-copy"><small>FOLLOW THE RIVER</small><h3>Boat Ride</h3><span class="card-link">EXPLORE BOATS ↗</span></div><i class="wave-line"></i></a>
-  <a class="service-card package reveal-card" href="#str-packages"><img src="https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=1200&q=82" alt="Green forest trail" loading="lazy"><span class="card-number">03</span><div class="service-copy"><small>YOUR JOURNEY, PLANNED</small><h3>Package Tour</h3><span class="card-link">VIEW PACKAGES ↗</span></div><i class="route-line"></i></a>
-  <a class="service-card luxury reveal-card" href="#booking"><img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1200&q=82" alt="Premium nature retreat" loading="lazy"><span class="card-number">04</span><div class="service-copy"><small>TRAVEL IN COMFORT</small><h3>Luxury Package</h3><span class="card-link">DISCOVER LUXURY ↗</span></div><i class="gold-glow"></i></a>
- </div>
-</section>
-<section class="feature-panel story-panel reveal-panel" id="story-line"><div class="feature-image"><img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1500&q=82" alt="Mangrove forest canopy" loading="lazy"></div><div class="feature-copy"><span class="eyebrow">M · THE STORY LINE</span><h2>Where the river tells its story.</h2><p>Follow the changing tides, quiet creeks and living mangrove landscape. Discover the stories, people and natural rhythm of the Sundarbans.</p><a class="btn secondary" href="#customise">DISCOVER THE STORY ↗</a></div></section>
-<section class="night-panel reveal-panel" id="night-river"><div class="night-stars" aria-hidden="true"></div><div class="night-content"><span class="eyebrow">N · NIGHT RIVER STAY</span><h2>A night on the river.<br><em>A memory that stays.</em></h2><p>Experience the quiet river after sunset, warm boat lights and the sounds of the mangrove night.</p><a class="btn primary" href="#river-stays">EXPLORE RIVER STAY ↗</a></div><div class="night-boat" aria-hidden="true">◢━━━━━━━━◣<span>●　●　●</span></div></section>
-<section class="feature-panel photo-panel reveal-panel" id="photo-special"><div class="feature-image"><img src="https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=1500&q=82" alt="Wild deer in a natural forest habitat" loading="lazy"></div><div class="feature-copy"><span class="eyebrow">O · PHOTOGRAPHY SPECIAL</span><h2>Capture the wild, naturally.</h2><p>A dedicated photography experience for observing and capturing the landscapes and wildlife of the Sundarbans. Sightings are never guaranteed.</p><a class="btn secondary" href="#photography">VIEW PHOTOGRAPHY PACKAGE ↗</a></div></section>
-<section class="shop-feature reveal-panel" id="import-sundarban"><div><span class="eyebrow">P · IMPORT FROM SUNDARBAN</span><h2>Bring a little Sundarban home.</h2><p>Discover locally sourced honey and handmade products from the region.</p><a class="btn primary" href="#shop">EXPLORE SUNDARBAN SHOP ↗</a></div><div class="shop-feature-image"><img src="https://images.unsplash.com/photo-1587049352851-8d4e89133924?auto=format&fit=crop&w=1100&q=82" alt="Jar of natural honey" loading="lazy"></div></section>
-<section class="gallery-section" id="gallery"><div class="section-head"><div class="eyebrow">Gallery cum Experience</div><h2>Moments from the Sundarbans</h2><p>A glimpse of the rivers, mangroves and life around the forest.</p></div><div class="gallery-track">
- <figure><img src="https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=900&q=80" alt="Lush green forest" loading="lazy"><figcaption>Green wilderness</figcaption></figure>
- <figure><img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=80" alt="River water and waves" loading="lazy"><figcaption>River journeys</figcaption></figure>
- <figure><img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=900&q=80" alt="Forest canopy" loading="lazy"><figcaption>Mangrove life</figcaption></figure>
- <figure><img src="https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=900&q=80" alt="Deer in the wild" loading="lazy"><figcaption>Wildlife moments</figcaption></figure>
- </div></section>
-
-<section class="section detail-section journey-section" id="str-packages" data-scene="deer" data-animal="deer"><div class="section-head"><div class="eyebrow">Separate STR itinerary</div><h2>সুন্দরবন টাইগার রিজার্ভ · Sundarban Tiger Reserve</h2><p>Choose the duration. Each duration has its own details and booking form.</p><nav class="detail-tabs"><a href="#str-1-day">1 Day</a><a href="#str-1-day-1-night">1 Day + 1 Night</a><a href="#str-2-day-1-night">2 Days + 1 Night</a><a href="#str-3-day-2-night">3 Days + 2 Nights</a></nav></div><div class="detail-grid"><article class="detail-card" id="str-1-day"><div class="eyebrow">STR · Tour Package</div><h3>সুন্দরবন টাইগার রিজার্ভ · Sundarban Tiger Reserve — 1 Day</h3><div class="package-duration"><span>1 Day</span><span>Boat Journey</span><span>Route-specific itinerary</span></div><p>This package has its own STR route details. The exact spots and Khari included in this duration will be displayed here after the final itinerary is provided.</p><div class="route-placeholder"><strong>SPOTS & KHARI FOR THIS PACKAGE</strong><br>Itinerary will be added after you provide which spots and Khari are covered in this tour.</div><p class="small-muted">Pickup point and final schedule will be confirmed with the customer before booking. Wildlife sightings are not guaranteed; all forest access is subject to applicable rules and permissions.</p><form class="booking-form" data-kind="STR 1 Day Tour"><div class="form-grid"><label class="form-field">Full Name<input name="name" required placeholder="Your name"></label><label class="form-field">Phone Number<input name="phone" required inputmode="tel" placeholder="Mobile number"></label><label class="form-field">Travel Date<input name="date" type="date" required></label><label class="form-field">Number of Guests<input name="guests" type="number" min="1" value="2" required></label><label class="form-field full">Message / Special Request<textarea name="message" placeholder="Any request"></textarea></label></div><p class="form-note">This sends a booking enquiry to our team. Booking is confirmed only after availability and details are checked.</p><button class="btn primary primary-submit" type="submit">BOOK THIS PACKAGE →</button></form></article><article class="detail-card" id="str-1-day-1-night"><div class="eyebrow">STR · Tour Package</div><h3>সুন্দরবন টাইগার রিজার্ভ · Sundarban Tiger Reserve — 1 Day + 1 Night</h3><div class="package-duration"><span>1 Day + 1 Night</span><span>Boat Journey</span><span>Route-specific itinerary</span></div><p>This package has its own STR route details. The exact spots and Khari included in this duration will be displayed here after the final itinerary is provided.</p><div class="route-placeholder"><strong>SPOTS & KHARI FOR THIS PACKAGE</strong><br>Itinerary will be added after you provide which spots and Khari are covered in this tour.</div><p class="small-muted">Pickup point and final schedule will be confirmed with the customer before booking. Wildlife sightings are not guaranteed; all forest access is subject to applicable rules and permissions.</p><form class="booking-form" data-kind="STR 1 Day + 1 Night Tour"><div class="form-grid"><label class="form-field">Full Name<input name="name" required placeholder="Your name"></label><label class="form-field">Phone Number<input name="phone" required inputmode="tel" placeholder="Mobile number"></label><label class="form-field">Travel Date<input name="date" type="date" required></label><label class="form-field">Number of Guests<input name="guests" type="number" min="1" value="2" required></label><label class="form-field full">Message / Special Request<textarea name="message" placeholder="Any request"></textarea></label></div><p class="form-note">This sends a booking enquiry to our team. Booking is confirmed only after availability and details are checked.</p><button class="btn primary primary-submit" type="submit">BOOK THIS PACKAGE →</button></form></article><article class="detail-card" id="str-2-day-1-night"><div class="eyebrow">STR · Tour Package</div><h3>সুন্দরবন টাইগার রিজার্ভ · Sundarban Tiger Reserve — 2 Days + 1 Night</h3><div class="package-duration"><span>2 Days + 1 Night</span><span>Boat Journey</span><span>Route-specific itinerary</span></div><p>This package has its own STR route details. The exact spots and Khari included in this duration will be displayed here after the final itinerary is provided.</p><div class="route-placeholder"><strong>SPOTS & KHARI FOR THIS PACKAGE</strong><br>Itinerary will be added after you provide which spots and Khari are covered in this tour.</div><p class="small-muted">Pickup point and final schedule will be confirmed with the customer before booking. Wildlife sightings are not guaranteed; all forest access is subject to applicable rules and permissions.</p><form class="booking-form" data-kind="STR 2 Days + 1 Night Tour"><div class="form-grid"><label class="form-field">Full Name<input name="name" required placeholder="Your name"></label><label class="form-field">Phone Number<input name="phone" required inputmode="tel" placeholder="Mobile number"></label><label class="form-field">Travel Date<input name="date" type="date" required></label><label class="form-field">Number of Guests<input name="guests" type="number" min="1" value="2" required></label><label class="form-field full">Message / Special Request<textarea name="message" placeholder="Any request"></textarea></label></div><p class="form-note">This sends a booking enquiry to our team. Booking is confirmed only after availability and details are checked.</p><button class="btn primary primary-submit" type="submit">BOOK THIS PACKAGE →</button></form></article><article class="detail-card" id="str-3-day-2-night"><div class="eyebrow">STR · Tour Package</div><h3>সুন্দরবন টাইগার রিজার্ভ · Sundarban Tiger Reserve — 3 Days + 2 Nights</h3><div class="package-duration"><span>3 Days + 2 Nights</span><span>Boat Journey</span><span>Route-specific itinerary</span></div><p>This package has its own STR route details. The exact spots and Khari included in this duration will be displayed here after the final itinerary is provided.</p><div class="route-placeholder"><strong>SPOTS & KHARI FOR THIS PACKAGE</strong><br>Itinerary will be added after you provide which spots and Khari are covered in this tour.</div><p class="small-muted">Pickup point and final schedule will be confirmed with the customer before booking. Wildlife sightings are not guaranteed; all forest access is subject to applicable rules and permissions.</p><form class="booking-form" data-kind="STR 3 Days + 2 Nights Tour"><div class="form-grid"><label class="form-field">Full Name<input name="name" required placeholder="Your name"></label><label class="form-field">Phone Number<input name="phone" required inputmode="tel" placeholder="Mobile number"></label><label class="form-field">Travel Date<input name="date" type="date" required></label><label class="form-field">Number of Guests<input name="guests" type="number" min="1" value="2" required></label><label class="form-field full">Message / Special Request<textarea name="message" placeholder="Any request"></textarea></label></div><p class="form-note">This sends a booking enquiry to our team. Booking is confirmed only after availability and details are checked.</p><button class="btn primary primary-submit" type="submit">BOOK THIS PACKAGE →</button></form></article></div></section><section class="section detail-section journey-section" id="sbr-packages" data-scene="deer" data-animal="deer"><div class="section-head"><div class="eyebrow">Separate SBR itinerary</div><h2>সুন্দরবন বেঙ্গল রিজার্ভ · Sundarban Bengal Reserve</h2><p>Choose the duration. Each duration has its own details and booking form.</p><nav class="detail-tabs"><a href="#sbr-1-day">1 Day</a><a href="#sbr-1-day-1-night">1 Day + 1 Night</a><a href="#sbr-2-day-1-night">2 Days + 1 Night</a><a href="#sbr-3-day-2-night">3 Days + 2 Nights</a></nav></div><div class="detail-grid"><article class="detail-card" id="sbr-1-day"><div class="eyebrow">SBR · Tour Package</div><h3>সুন্দরবন বেঙ্গল রিজার্ভ · Sundarban Bengal Reserve — 1 Day</h3><div class="package-duration"><span>1 Day</span><span>Boat Journey</span><span>Route-specific itinerary</span></div><p>This package has its own SBR route details. The exact spots and Khari included in this duration will be displayed here after the final itinerary is provided.</p><div class="route-placeholder"><strong>SPOTS & KHARI FOR THIS PACKAGE</strong><br>Itinerary will be added after you provide which spots and Khari are covered in this tour.</div><p class="small-muted">Pickup point and final schedule will be confirmed with the customer before booking. Wildlife sightings are not guaranteed; all forest access is subject to applicable rules and permissions.</p><form class="booking-form" data-kind="SBR 1 Day Tour"><div class="form-grid"><label class="form-field">Full Name<input name="name" required placeholder="Your name"></label><label class="form-field">Phone Number<input name="phone" required inputmode="tel" placeholder="Mobile number"></label><label class="form-field">Travel Date<input name="date" type="date" required></label><label class="form-field">Number of Guests<input name="guests" type="number" min="1" value="2" required></label><label class="form-field full">Message / Special Request<textarea name="message" placeholder="Any request"></textarea></label></div><p class="form-note">This sends a booking enquiry to our team. Booking is confirmed only after availability and details are checked.</p><button class="btn primary primary-submit" type="submit">BOOK THIS PACKAGE →</button></form></article><article class="detail-card" id="sbr-1-day-1-night"><div class="eyebrow">SBR · Tour Package</div><h3>সুন্দরবন বেঙ্গল রিজার্ভ · Sundarban Bengal Reserve — 1 Day + 1 Night</h3><div class="package-duration"><span>1 Day + 1 Night</span><span>Boat Journey</span><span>Route-specific itinerary</span></div><p>This package has its own SBR route details. The exact spots and Khari included in this duration will be displayed here after the final itinerary is provided.</p><div class="route-placeholder"><strong>SPOTS & KHARI FOR THIS PACKAGE</strong><br>Itinerary will be added after you provide which spots and Khari are covered in this tour.</div><p class="small-muted">Pickup point and final schedule will be confirmed with the customer before booking. Wildlife sightings are not guaranteed; all forest access is subject to applicable rules and permissions.</p><form class="booking-form" data-kind="SBR 1 Day + 1 Night Tour"><div class="form-grid"><label class="form-field">Full Name<input name="name" required placeholder="Your name"></label><label class="form-field">Phone Number<input name="phone" required inputmode="tel" placeholder="Mobile number"></label><label class="form-field">Travel Date<input name="date" type="date" required></label><label class="form-field">Number of Guests<input name="guests" type="number" min="1" value="2" required></label><label class="form-field full">Message / Special Request<textarea name="message" placeholder="Any request"></textarea></label></div><p class="form-note">This sends a booking enquiry to our team. Booking is confirmed only after availability and details are checked.</p><button class="btn primary primary-submit" type="submit">BOOK THIS PACKAGE →</button></form></article><article class="detail-card" id="sbr-2-day-1-night"><div class="eyebrow">SBR · Tour Package</div><h3>সুন্দরবন বেঙ্গল রিজার্ভ · Sundarban Bengal Reserve — 2 Days + 1 Night</h3><div class="package-duration"><span>2 Days + 1 Night</span><span>Boat Journey</span><span>Route-specific itinerary</span></div><p>This package has its own SBR route details. The exact spots and Khari included in this duration will be displayed here after the final itinerary is provided.</p><div class="route-placeholder"><strong>SPOTS & KHARI FOR THIS PACKAGE</strong><br>Itinerary will be added after you provide which spots and Khari are covered in this tour.</div><p class="small-muted">Pickup point and final schedule will be confirmed with the customer before booking. Wildlife sightings are not guaranteed; all forest access is subject to applicable rules and permissions.</p><form class="booking-form" data-kind="SBR 2 Days + 1 Night Tour"><div class="form-grid"><label class="form-field">Full Name<input name="name" required placeholder="Your name"></label><label class="form-field">Phone Number<input name="phone" required inputmode="tel" placeholder="Mobile number"></label><label class="form-field">Travel Date<input name="date" type="date" required></label><label class="form-field">Number of Guests<input name="guests" type="number" min="1" value="2" required></label><label class="form-field full">Message / Special Request<textarea name="message" placeholder="Any request"></textarea></label></div><p class="form-note">This sends a booking enquiry to our team. Booking is confirmed only after availability and details are checked.</p><button class="btn primary primary-submit" type="submit">BOOK THIS PACKAGE →</button></form></article><article class="detail-card" id="sbr-3-day-2-night"><div class="eyebrow">SBR · Tour Package</div><h3>সুন্দরবন বেঙ্গল রিজার্ভ · Sundarban Bengal Reserve — 3 Days + 2 Nights</h3><div class="package-duration"><span>3 Days + 2 Nights</span><span>Boat Journey</span><span>Route-specific itinerary</span></div><p>This package has its own SBR route details. The exact spots and Khari included in this duration will be displayed here after the final itinerary is provided.</p><div class="route-placeholder"><strong>SPOTS & KHARI FOR THIS PACKAGE</strong><br>Itinerary will be added after you provide which spots and Khari are covered in this tour.</div><p class="small-muted">Pickup point and final schedule will be confirmed with the customer before booking. Wildlife sightings are not guaranteed; all forest access is subject to applicable rules and permissions.</p><form class="booking-form" data-kind="SBR 3 Days + 2 Nights Tour"><div class="form-grid"><label class="form-field">Full Name<input name="name" required placeholder="Your name"></label><label class="form-field">Phone Number<input name="phone" required inputmode="tel" placeholder="Mobile number"></label><label class="form-field">Travel Date<input name="date" type="date" required></label><label class="form-field">Number of Guests<input name="guests" type="number" min="1" value="2" required></label><label class="form-field full">Message / Special Request<textarea name="message" placeholder="Any request"></textarea></label></div><p class="form-note">This sends a booking enquiry to our team. Booking is confirmed only after availability and details are checked.</p><button class="btn primary primary-submit" type="submit">BOOK THIS PACKAGE →</button></form></article></div></section><section class="section detail-section journey-section" id="photography" data-scene="mangrove"><div class="section-head"><div class="eyebrow">Special experience</div><h2>PHOTOGRAPHY SPECIAL</h2><p>Choose STR or SBR, then select your preferred boat arrangement. Route spots and Khari will appear after the final route list is provided.</p></div><div class="detail-grid"><article class="detail-card"><h3>Photography Special · STR</h3><p>Nature, landscape and wildlife photography focused boat experience on the Sundarban Tiger Reserve route.</p><div class="route-placeholder">STR spots and Khari: final list will be added after your confirmation.</div><form class="booking-form" data-kind="Photography Special STR"><div class="form-grid"><label class="form-field">Name<input name="name" required></label><label class="form-field">Phone Number<input name="phone" required inputmode="tel"></label><label class="form-field">Route<select name="route"><option>STR</option></select></label><label class="form-field">Boat Ride Type<select name="boat"><option>Hourly</option><option>Package</option></select></label><label class="form-field">Package Duration<select name="duration"><option>Not applicable / Hourly</option><option>1 Day</option><option>1 Day + 1 Night</option><option>2 Days + 1 Night</option><option>3 Days + 2 Nights</option></select></label><label class="form-field">Travel Date<input name="date" type="date"></label></div><button class="btn primary primary-submit" type="submit">BOOK PHOTOGRAPHY TOUR →</button></form></article><article class="detail-card"><h3>Photography Special · SBR</h3><p>Nature, landscape and wildlife photography focused boat experience on the Sundarban Bengal Reserve route.</p><div class="route-placeholder">SBR spots and Khari: final list will be added after your confirmation.</div><form class="booking-form" data-kind="Photography Special SBR"><div class="form-grid"><label class="form-field">Name<input name="name" required></label><label class="form-field">Phone Number<input name="phone" required inputmode="tel"></label><label class="form-field">Route<select name="route"><option>SBR</option></select></label><label class="form-field">Boat Ride Type<select name="boat"><option>Hourly</option><option>Package</option></select></label><label class="form-field">Package Duration<select name="duration"><option>Not applicable / Hourly</option><option>1 Day</option><option>1 Day + 1 Night</option><option>2 Days + 1 Night</option><option>3 Days + 2 Nights</option></select></label><label class="form-field">Travel Date<input name="date" type="date"></label></div><button class="btn primary primary-submit" type="submit">BOOK PHOTOGRAPHY TOUR →</button></form></article></div></section><section class="section detail-section journey-section" id="river-stays" data-scene="boat"><div class="section-head"><div class="eyebrow">One exclusive river stay tour</div><h2>BURIRDABRI — 3 DAYS / 2 NIGHTS</h2><p>River Stays has one tour only: Burirdabri, near the Bangladesh border. The exact stay arrangement, inclusions and rate will be confirmed before booking.</p></div><div class="detail-grid"><article class="detail-card"><img style="width:100%;height:210px;object-fit:cover;border-radius:13px;margin-bottom:16px" src="https://commons.wikimedia.org/wiki/Special:FilePath/Sundarban%20Riverside.jpg" alt="Sundarban river stay landscape"><h3>Burirdabri River Stay</h3><div class="package-duration"><span>3 Days</span><span>2 Nights</span><span>Burirdabri</span></div><ul><li>Destination: Burirdabri, near Bangladesh border</li><li>Tour duration: 3 Days / 2 Nights</li><li>Stay, meals, boat and exact itinerary: details to be confirmed</li></ul><p class="notice">Only one River Stay tour is listed. Do not treat the Custom Tour form options as separate River Stay tours.</p><form class="booking-form" data-kind="Burirdabri River Stay 3 Days 2 Nights"><div class="form-grid"><label class="form-field">Full Name<input name="name" required></label><label class="form-field">Phone Number<input name="phone" required inputmode="tel"></label><label class="form-field">Arrival Date<input name="arrival" type="date" required></label><label class="form-field">Number of Guests<input name="guests" type="number" min="1" value="2" required></label><label class="form-field">Number of Rooms<input name="rooms" type="number" min="1" value="1"></label><label class="form-field">Special Request<textarea name="message"></textarea></label></div><button class="btn primary primary-submit" type="submit">BOOK BURIRDABRI TOUR →</button></form></article></div></section><section class="section detail-section journey-section" id="customise" data-scene="mangrove" data-animal="wild-boar"><div class="section-head"><div class="eyebrow">Build your own itinerary</div><h2>CUSTOMISE YOUR SUNDARBAN TRIP</h2><p>These 13 options belong to the Custom Tour booking form. They are not 13 separate tours or River Stay tabs.</p></div><article class="detail-card"><form class="booking-form" data-kind="Custom Sundarban Tour"><div class="form-grid"><label class="form-field">1. Riverside / River Stay<select name="riverstay"><option>Interested</option><option>Not required</option></select></label><label class="form-field">2. Exact Property Location<input name="property" placeholder="Preferred location"></label><label class="form-field">3. Room / Accommodation Type<input name="roomtype" placeholder="Room / accommodation preference"></label><label class="form-field">4. Meals & Facilities<input name="meals" placeholder="Meal and facility requirements"></label><label class="form-field">5. River Stay Rate<input name="rate" placeholder="Ask for current rate / budget"></label><label class="form-field">6. Arrival Date<input name="arrival" type="date"></label><label class="form-field">Departure Date<input name="departure" type="date"></label><label class="form-field">7. Number of Guests<input name="guests" type="number" min="1" value="2"></label><label class="form-field">8. Number of Rooms<input name="rooms" type="number" min="0" value="0"></label><label class="form-field">9. Preferred Riverside Location<input name="riverside" placeholder="Preferred river-side area"></label><label class="form-field">10. Stay Style<select name="staystyle"><option>Any suitable option</option><option>River Stay</option><option>Hotel / Resort</option><option>Homestay</option><option>Boat Stay (if available)</option></select></label><label class="form-field">11. Budget Range<input name="budget" placeholder="Your approximate budget"></label><label class="form-field">Preferred Route<select name="route"><option>STR</option><option>SBR</option><option>Both / Need advice</option></select></label><label class="form-field">Travel Date<input name="date" type="date"></label><label class="form-field full">Spot / Khari preferences<textarea name="spots" placeholder="You can share preferred spots. Confirmed spot list will be shown here later."></textarea></label><label class="form-field full">Special Request<textarea name="message"></textarea></label></div><p class="form-note">12. CHECK AVAILABILITY — our team will check dates and options after receiving your enquiry. 13. ENQUIRE & BOOK — submit this form to send your custom-tour request.</p><button class="btn primary primary-submit" type="submit">CHECK AVAILABILITY & ENQUIRE →</button></form></article></section><section class="section detail-section journey-section" id="route-directory" data-scene="deer"><div class="section-head"><div class="eyebrow">Route reference</div><h2>STR + SBR ROUTE & SPOT DIRECTORY</h2><p>One directory for both reserve routes. The confirmed Spot and Khari names will also be used in relevant package and photography booking forms.</p></div><div class="detail-grid"><article class="detail-card"><h3>STR — Sundarban Tiger Reserve</h3><div class="route-placeholder">STR Route Spots & Khari names will be inserted here after you provide the confirmed list.</div></article><article class="detail-card"><h3>SBR — Sundarban Bengal Reserve</h3><div class="route-placeholder">SBR Route Spots & Khari names will be inserted here after you provide the confirmed list.</div></article></div></section><section class="section detail-section journey-section" id="boat-trips" data-scene="croc" data-animal="crocodile"><div class="section-head"><div class="eyebrow">Explore by river</div><h2>BOAT TRIPS</h2><p>Hourly boat ride, full-day boat hire and package boat arrangements. Customer may choose any boat size, subject to availability.</p></div><div class="detail-grid"><article class="detail-card"><h3>Hourly Boat Hire</h3><table class="price-table"><tr><td>SMALL · 2 Cylinder · 10 passengers</td><td>₹900 / hour</td></tr><tr><td>MEDIUM · 4 Cylinder · 20 passengers</td><td>₹1,100 / hour</td></tr><tr><td>BIG · 6 Cylinder · 40 passengers</td><td>₹1,300 / hour</td></tr></table><p>Minimum 2 hours. Duration choices: 2, 3, 4 or custom hours. A group of 10 may still choose Medium or Big boat.</p></article><article class="detail-card"><h3>Full-day Boat Hire</h3><p class="rate-highlight">Full-day timing: 8:00 AM – 4:00 PM</p><table class="price-table"><tr><td>SMALL · 2 Cylinder · 10 passengers</td><td>₹4,500 / day</td></tr><tr><td>MEDIUM · 4 Cylinder · 20 passengers</td><td>₹7,000 / day</td></tr><tr><td>BIG · 6 Cylinder · 40 passengers</td><td>₹12,000 / day</td></tr></table></article><article class="detail-card"><h3>Permission & Guide Charges</h3><table class="price-table"><tr><td>One Boat Forest Permission</td><td>₹1,000</td></tr><tr><td>Per Passenger Forest Permission</td><td>₹200 / person</td></tr><tr><td>One Government-required Guide</td><td>₹1,000</td></tr></table><p class="notice">Boat hire is separate. For package tours, if boat hire is already included in the package, it will not be charged a second time.</p></article><article class="detail-card"><h3>Boat Booking Enquiry</h3><form class="booking-form" data-kind="Boat Trip"><div class="form-grid"><label class="form-field">Name<input name="name" required></label><label class="form-field">Phone Number<input name="phone" required inputmode="tel"></label><label class="form-field">Number of Passengers<input name="guests" type="number" min="1" value="10" required></label><label class="form-field">Boat Type<select name="boat"><option>SMALL · 2 Cylinder · 10 capacity</option><option>MEDIUM · 4 Cylinder · 20 capacity</option><option>BIG · 6 Cylinder · 40 capacity</option></select></label><label class="form-field">Booking Type<select name="bookingtype"><option>Hourly</option><option>Full-day · 8 AM–4 PM</option><option>Tour Package</option></select></label><label class="form-field">Duration / Hours<input name="duration" placeholder="e.g. 2 hours / full day"></label><label class="form-field">Pickup Point<select name="pickup"><option>Jharkhali Tiger Rescue Center</option><option>Jharkhali Bazar</option><option>Discuss with team</option></select></label><label class="form-field">Travel Date<input name="date" type="date"></label></div><button class="btn primary primary-submit" type="submit">SEND BOAT BOOKING ENQUIRY →</button></form></article></div></section><section class="section detail-section journey-section" id="hotel-details" data-scene="mangrove"><div class="section-head"><div class="eyebrow">Stay near the forest</div><h2>HOTELS & RESORTS</h2><p>Property names, room categories, facilities and current rates will be added after the actual options are confirmed.</p></div><div class="detail-grid"><article class="detail-card"><h3>Stay Details</h3><ul><li>Property Name & Location</li><li>Room Category & Occupancy</li><li>Meals & Facilities</li><li>Check-in / Check-out</li><li>Room Rate</li></ul><p class="notice">No property, price or facility is invented. The selected property's actual information will be shown once supplied.</p></article><article class="detail-card"><h3>Hotel Booking Form</h3><form class="booking-form" data-kind="Hotel / Resort Stay"><div class="form-grid"><label class="form-field">Name<input name="name" required></label><label class="form-field">Phone Number<input name="phone" required inputmode="tel"></label><label class="form-field">Check-in<input name="checkin" type="date"></label><label class="form-field">Check-out<input name="checkout" type="date"></label><label class="form-field">Adults<input name="adults" type="number" min="1" value="2"></label><label class="form-field">Children<input name="children" type="number" min="0" value="0"></label><label class="form-field">Number of Rooms<input name="rooms" type="number" min="1" value="1"></label><label class="form-field">Preferred Room Type<input name="roomtype"></label><label class="form-field full">Meal Requirement / Special Request<textarea name="message"></textarea></label></div><button class="btn primary primary-submit" type="submit">CHECK HOTEL AVAILABILITY →</button></form></article></div></section><section class="section detail-section journey-section" id="shop" data-scene="booking"><div class="section-head"><div class="eyebrow">Take a piece of the Sundarbans home</div><h2>SUNDARBAN SHOP</h2><p>Explore Sundarban honey and handmade products. Customers can order online without visiting, or enquire about buying while visiting Sundarbans.</p></div><div class="shop-products"><article class="shop-product"><img src="https://images.unsplash.com/photo-1587049352851-8d4e89133924?auto=format&fit=crop&w=900&q=80" alt="Honey jar"><div><h3>Sundarban Honey</h3><p class="small-muted">Product size, price, availability and delivery details will be added after you provide them.</p></div></article><article class="shop-product"><img src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=900&q=80" alt="Handmade craft"><div><h3>Handmade Products</h3><p class="small-muted">Local handmade items. Product photos, names and prices will be added later.</p></div></article></div><article class="detail-card" style="margin-top:18px"><h3>Shop Order / Enquiry</h3><form class="booking-form" data-kind="Sundarban Shop Order"><div class="form-grid"><label class="form-field">Name<input name="name" required></label><label class="form-field">Phone Number<input name="phone" required inputmode="tel"></label><label class="form-field">Product<select name="product"><option>Sundarban Honey</option><option>Handmade Product</option><option>Both / Need details</option></select></label><label class="form-field">Quantity<input name="quantity" placeholder="Quantity / pack size"></label><label class="form-field">Order Method<select name="method"><option>Online order — I will not visit</option><option>Buy while visiting Sundarbans</option></select></label><label class="form-field">Delivery Location<input name="location" placeholder="Required for online order"></label></div><button class="btn primary primary-submit" type="submit">SEND SHOP ENQUIRY →</button></form></article></section><section class="section contact journey-section" id="contact" data-scene="booking"><div class="digital-reception">
-<div class="eyebrow">WELCOME TO SUNDARBAN TRAVEL</div><h2>DIGITAL RECEPTION &amp; HELP DESK</h2>
-<p>Ask our receptionist about the website, resorts, boats, tour packages, permissions, photography trips or booking process.</p>
-<div class="reception-welcome"><div class="reception-avatar" aria-hidden="true">🙏</div><div><h3>Namaskar! Welcome.</h3><p id="receptionGreeting">How can I help you today?</p></div></div>
-<div class="reception-chat"><label for="receptionQuestion">Choose a question</label>
-<select id="receptionQuestion"><option value="">Select a frequently asked question…</option>
-<option value="resort">How can I book a resort?</option><option value="boat">How can I book a boat?</option><option value="package">What tour packages are available?</option><option value="photography">Tell me about the Photography Special Package.</option><option value="night">What is Night River Stay?</option><option value="customise">Can I customise my Sundarban trip?</option><option value="permission">What are the forest permission and guide charges?</option><option value="shop">What can I buy from Sundarban Shop?</option><option value="contact">How can I contact the booking team?</option>
-</select>
-<label for="receptionTypedQuestion">Or type your question</label><input id="receptionTypedQuestion" type="text" placeholder="Type a question about Sundarban trips…">
-<button id="askReception" type="button">ASK RECEPTIONIST</button>
-<div class="reception-answer" id="receptionAnswer" role="status" aria-live="polite">Our receptionist is ready to help. Select a question or type your own.</div></div>
-<div class="reception-faq">
-<details><summary>How do I make a booking?</summary><p>Open the relevant service page, review its details, complete the enquiry form and send it. Our team will contact you to confirm availability and final details.</p></details>
-<details><summary>Can I choose my own trip plan?</summary><p>Yes. Open “CUSTOMISE YOUR SUNDARBAN TRIP” to discuss your preferred duration, route, stay and boat arrangement with our team.</p></details>
-<details><summary>Are wildlife sightings guaranteed?</summary><p>No. Wildlife sightings depend on nature, weather and forest conditions and cannot be guaranteed.</p></details>
-<details><summary>How do I speak to the team?</summary><p>Call or WhatsApp the booking team at +91 91230 25329.</p></details>
+<!-- IMMERSIVE SUNDARBAN RIVER JOURNEY: fixed scenery follows the visitor's scroll -->
+<div id="river-journey" aria-hidden="true">
+  <div class="river-scene scene-river is-active"></div>
+  <div class="river-scene scene-tiger"></div>
+  <div class="river-scene scene-boat"></div>
+  <div class="river-scene scene-deer"></div>
+  <div class="river-scene scene-croc"></div>
+  <div class="river-scene scene-mangrove"></div>
+  <div class="river-scene scene-booking"></div>
+  <div class="river-vignette"></div>
+  <div class="river-mist"></div>
+  <svg class="river-water" viewBox="0 0 1440 420" preserveAspectRatio="none">
+    <path class="river-bank" d="M0 80 C230 10 330 190 560 125 S930 30 1120 120 S1320 190 1440 90 L1440 420 L0 420Z"/>
+    <path class="river-current" d="M-40 230 C180 145 350 320 560 235 S930 150 1120 235 S1320 300 1480 205"/>
+    <path class="river-current current-two" d="M-40 290 C180 205 350 380 560 295 S930 210 1120 295 S1320 360 1480 265"/>
+  </svg>
+  <div class="river-boat" aria-hidden="true"><svg viewBox="0 0 280 130"><path d="M20 78 Q140 112 260 78 L235 111 Q140 132 45 111Z" fill="#4a2d19" stroke="#d8b66b" stroke-width="4"/><path d="M83 76 L95 30 L186 30 L205 78Z" fill="#b88a4d" stroke="#3b2819" stroke-width="4"/><path d="M102 34 L102 66 L180 66 L180 34Z" fill="#e8d8b4"/><path d="M140 29 L140 4" stroke="#ead7a7" stroke-width="4"/><path d="M142 7 L185 26 L142 26Z" fill="#d9b66b"/><path d="M24 119 Q70 108 116 119 T208 119 T280 119" fill="none" stroke="#d9e8df" stroke-width="3" opacity=".7"/></svg></div>
+  <div class="journey-progress"><span></span></div>
+  <div class="journey-caption"><span class="caption-kicker">SUNDARBAN RIVER JOURNEY</span><strong id="journey-scene-name">Into the mangrove river</strong></div>
 </div>
-<p style="margin-top:22px"><a class="btn primary" href="https://wa.me/919123025329">WHATSAPP BOOKING TEAM · +91 91230 25329</a></p>
-</div></section><section class="section journey-section" id="booking" data-scene="booking"><div class="section-head"><div class="eyebrow">Start your booking enquiry</div><h2>BOOK NOW</h2><p>Select what you want to book. The team will follow up to confirm the details.</p></div><article class="detail-card"><form class="booking-form" data-kind="General Booking Request"><div class="form-grid"><label class="form-field">Name<input name="name" required></label><label class="form-field">Phone Number<input name="phone" required inputmode="tel"></label><label class="form-field">Booking Category<select name="category"><option>STR Tour Package</option><option>SBR Tour Package</option><option>Photography Special</option><option>River Stay — Burirdabri</option><option>Boat Trip</option><option>Hotel / Resort</option><option>Custom Tour</option><option>Sundarban Shop</option></select></label><label class="form-field">Travel / Order Date<input name="date" type="date"></label><label class="form-field full">Message<textarea name="message" placeholder="Tell us what you want to book"></textarea></label></div><button class="btn primary primary-submit" type="submit">SEND BOOKING REQUEST →</button></form></article></section></main><footer><div><strong>SUNDARBAN TRAVEL</strong><br>Jharkhali, Sundarbans, West Bengal</div><div>Booking Enquiries<br>WhatsApp: +91 91230 25329</div><div>© Sundarban Travel</div></footer><script>
+
+<main id="home">
+<section class="hero journey-section" data-scene="river">
+  <div class="hero-content">
+    <div class="eyebrow">Jharkhali · Sundarbans · West Bengal</div>
+    <h1>Discover<br><em>The SUNDARBAN.</em></h1>
+    <p>Where winding rivers meet the mysterious mangrove forest. Explore unforgettable boat journeys, peaceful stays and the natural beauty of the Sundarbans with a local travel contact in Jharkhali.</p>
+    <div class="actions">
+      <a class="btn primary" href="#experience">Explore experiences&nbsp; →</a>
+      <a class="btn secondary" href="#customise">Plan your journey&nbsp; →</a>
+    </div>
+  </div>
+  <div class="scroll">SCROLL TO EXPLORE ↓</div>
+</section>
+
+<section class="section journey-section" id="experience" data-scene="tiger">
+  <div class="section-head">
+    <div class="eyebrow">Explore the Sundarbans</div>
+    <h2>Experiences Worth Remembering.</h2>
+    <p>Choose the kind of Sundarban experience you want to discover. Explore the details first, then send us your enquiry.</p>
+  </div>
+  <div class="cards">
+    <a class="card" href="#boat-trips"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Boats%20in%20Sundarban%20%28West%20Bengal%29%2001.jpg" alt="Boats in the Sundarbans"><div class="card-copy"><span>On the water</span><h3>Boat Trips</h3><span class="open-detail">Explore details →</span></div></a>
+    <a class="card" href="#stays"><img src="https://images.unsplash.com/photo-1449158743715-0a90dc6d2d3d?auto=format&fit=crop&w=900&q=80" alt="Nature stay surrounded by greenery"><div class="card-copy"><span>Stay close to nature</span><h3>Hotels & Resorts</h3><span class="open-detail">Explore details →</span></div></a>
+    <a class="card" href="#packages"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sundarban%20from%20a%20boat.JPG" alt="Sundarbans viewed from a boat"><div class="card-copy"><span>Explore more</span><h3>Tour Packages</h3><span class="open-detail">Explore details →</span></div></a>
+    <a class="card" href="#stays"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="Peaceful riverside nature landscape"><div class="card-copy"><span>Stay by the river</span><h3>River Stays</h3><span class="open-detail">Explore details →</span></div></a>
+  </div>
+</section>
+
+<section class="section detail-section journey-section" id="packages" data-scene="boat">
+  <div class="section-head">
+    <div class="eyebrow">Choose your journey</div>
+    <h2>Sundarban Tour Packages</h2>
+    <p>Choose a route or special experience. Each option opens its own details before you make a booking enquiry.</p>
+  </div>
+  <div class="cards">
+    <a class="card" href="#str-details"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mangrove%20and%20river%20in%20Sundarbans.JPG" alt="Mangrove river in the Sundarbans"><div class="card-copy"><span>Explore the forest</span><h3>Sundarban Tiger Reserve</h3><span class="open-detail">View package →</span></div></a>
+    <a class="card" href="#sbr-details"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sundarban%20river.jpg" alt="River in the Sundarbans"><div class="card-copy"><span>Discover another route</span><h3>Sundarban Bengal Reserve</h3><span class="open-detail">View package →</span></div></a>
+    <a class="card" href="#photo-str"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sundarban%20mangrove%20forest%20flora%20fauna2.jpg" alt="Sundarbans mangrove habitat"><div class="card-copy"><span>For nature lovers</span><h3>Photography Special · STR</h3><span class="open-detail">View package →</span></div></a>
+    <a class="card" href="#photo-sbr"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sundarban%20Riverside.jpg" alt="Sundarbans riverside landscape"><div class="card-copy"><span>For nature lovers</span><h3>Photography Special · SBR</h3><span class="open-detail">View package →</span></div></a>
+  </div>
+</section>
+
+<section class="section detail-section journey-section" id="package-details" data-scene="deer">
+  <div class="section-head">
+    <div class="eyebrow">Package information</div>
+    <h2>Explore Package Details</h2>
+    <p>Read about each experience before sending an enquiry. Final route, availability and itinerary will be discussed with our team.</p>
+  </div>
+  <div class="detail-grid">
+    <article class="detail-card" id="str-details">
+      <h3>সুন্দরবন টাইগার রিজার্ভ (Sundarban Tiger Reserve)</h3>
+      <p>Explore the Sundarban Tiger Reserve route by boat. Your final itinerary and visit plan will be discussed according to the selected date and applicable permissions.</p>
+      <p class="notice">Wildlife sightings are not guaranteed. Entry and route access are subject to applicable forest rules and permissions.</p>
+      <a class="btn primary" href="https://wa.me/919123025329?text=I%20want%20details%20and%20availability%20for%20Sundarban%20Tiger%20Reserve%20package.">Enquire about STR →</a>
+    </article>
+    <article class="detail-card" id="sbr-details">
+      <h3>সুন্দরবন বেঙ্গল রিজার্ভ (Sundarban Bengal Reserve)</h3>
+      <p>Discover the Sundarban Bengal Reserve route. Share your preferred date and group details so the team can discuss a suitable itinerary with you.</p>
+      <p class="notice">Wildlife sightings are not guaranteed. Entry and route access are subject to applicable forest rules and permissions.</p>
+      <a class="btn primary" href="https://wa.me/919123025329?text=I%20want%20details%20and%20availability%20for%20Sundarban%20Bengal%20Reserve%20package.">Enquire about SBR →</a>
+    </article>
+    <article class="detail-card" id="photo-str">
+      <h3>Photography Special · STR</h3>
+      <p>A photography-focused experience on the Sundarban Tiger Reserve route. Tell us what you want to photograph and your preferred travel date.</p>
+      <p class="notice">Wildlife sightings and specific photography opportunities cannot be guaranteed.</p>
+      <a class="btn primary" href="https://wa.me/919123025329?text=I%20want%20to%20enquire%20about%20Photography%20Special%20on%20the%20Sundarban%20Tiger%20Reserve%20route.">Enquire about STR Photography →</a>
+    </article>
+    <article class="detail-card" id="photo-sbr">
+      <h3>Photography Special · SBR</h3>
+      <p>A photography-focused experience on the Sundarban Bengal Reserve route. Share your photography interests and preferred date with us.</p>
+      <p class="notice">Wildlife sightings and specific photography opportunities cannot be guaranteed.</p>
+      <a class="btn primary" href="https://wa.me/919123025329?text=I%20want%20to%20enquire%20about%20Photography%20Special%20on%20the%20Sundarban%20Bengal%20Reserve%20route.">Enquire about SBR Photography →</a>
+    </article>
+  </div>
+</section>
+
+<section class="section detail-section journey-section" id="boat-trips" data-scene="croc">
+  <div class="section-head">
+    <div class="eyebrow">Explore by river</div>
+    <h2>Boat Trips</h2>
+    <p>Choose a short river experience or ask us about a longer journey. Minimum boat ride duration is 2 hours.</p>
+  </div>
+  <div class="detail-grid">
+    <article class="detail-card">
+      <h3>Boat ride options</h3>
+      <ul><li>Hourly boat ride — minimum 2 hours</li><li>Full-day boat ride</li><li>Boat booking for a tour package</li><li>Duration choices: 2, 3, 4 hours or custom hours</li></ul>
+      <p>Pickup points: Jharkhali Tiger Rescue Center or Jharkhali Bazar.</p>
+    </article>
+    <article class="detail-card">
+      <h3>Boat hire rates</h3>
+      <table class="price-table" aria-label="Boat hire rates">
+        <tr><td>6C boat</td><td>₹1,300 / hour</td></tr>
+        <tr><td>4C boat</td><td>₹1,100 / hour</td></tr>
+        <tr><td>2C boat</td><td>₹900 / hour</td></tr>
+      </table>
+      <p class="notice">6C / 4C / 2C are boat types, not passenger-capacity labels. Rates shown are boat hire rates per hour.</p>
+      <a class="btn primary" href="https://wa.me/919123025329?text=I%20want%20to%20enquire%20about%20a%20Sundarban%20boat%20trip.">Enquire about a boat trip →</a>
+    </article>
+    <article class="detail-card">
+      <h3>Permissions & guide</h3>
+      <ul><li>Forest permission: ₹1,000 fixed</li><li>One boat + one government-required guide: ₹1,000 fixed</li></ul>
+      <p class="notice">Permission is fixed at ₹1,000. One boat with one government-required guide is ₹1,000 fixed. Boat hire charges are separate.</p>
+    </article>
+    <article class="detail-card" id="stays">
+      <h3>Hotels, Resorts & River Stays</h3>
+      <p>Ask us about available stays near Jharkhali Tiger Rescue Center or Jharkhali Bazar. Share your dates, number of guests and room requirements.</p>
+      <p class="notice">Stay options and availability will be confirmed personally before any booking is accepted.</p>
+      <a class="btn primary" href="https://wa.me/919123025329?text=I%20want%20to%20enquire%20about%20hotels%20or%20river%20stays%20near%20Jharkhali.">Enquire about stays →</a>
+    </article>
+  </div>
+</section>
+
+<section class="section custom journey-section" id="customise" data-scene="mangrove">
+  <div>
+    <div class="eyebrow">Your journey, your way</div>
+    <h2>CUSTOMISE YOUR SUNDARBAN TRIP</h2>
+    <p>Tell us your preferred date, group size, route and the experiences you want. Our team will contact you to discuss availability and plan the details.</p>
+    <a class="btn primary" href="https://wa.me/919123025329?text=I%20want%20to%20customise%20a%20Sundarban%20trip.">Customise your trip →</a>
+  </div>
+  <div>
+    <h2 style="font-size:34px">A little closer to the wild.</h2>
+    <p>Pickup points: Jharkhali Tiger Rescue Center or Jharkhali Bazar. All enquiries are reviewed by our team. Sending an enquiry does not automatically confirm a booking.</p>
+  </div>
+</section>
+
+<section class="section contact journey-section" id="contact" data-scene="booking"><span id="booking" class="booking-anchor" aria-hidden="true"></span>
+  <div class="contact-panel">
+    <div class="eyebrow">Let's plan your journey</div>
+    <h2>Ready to Explore the SUNDARBAN?</h2>
+    <p>Contact us with your travel date, group size and preferred experience. We will get in touch to discuss the details and availability.</p>
+    <a class="btn primary" href="https://wa.me/919123025329?text=Hello%20Sundarban%20Travel%2C%20I%20would%20like%20to%20plan%20a%20trip.">WhatsApp: +91 91230 25329</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div><strong>SUNDARBAN TRAVEL</strong><br>Jharkhali, Sundarbans, West Bengal</div>
+  <div>For bookings and enquiries<br>WhatsApp: +91 91230 25329</div>
+  <div>© Sundarban Travel</div>
+</footer>
+<script>
 // One reversible scroll timeline drives the river, boat, progress and scene transitions.
 (()=>{
- const root=document.documentElement, scenes=[...document.querySelectorAll('.journey-stop')];
+ const root=document.documentElement, scenes=[...document.querySelectorAll('.journey-section')];
  const layers=[...document.querySelectorAll('.river-scene')], label=document.getElementById('journey-scene-name');
- const animalSections=[];
- const animalVideos=[];
- const names={resort:'BOOK YOUR RESORT',boat:'BOOK YOUR BOAT TRIP',package:'BOOK YOUR PACKAGE TOUR',shop:'SUNDARBAN SHOP',contact:'CONTACT & BOOKING'};
+ const names={river:'Into the mangrove river',tiger:'The wild forest awakens',boat:'A boat journey through winding creeks',deer:'Quiet life along the riverbank',croc:'The hidden world beneath the water',mangrove:'Deep inside the mangroves',booking:'Your Sundarban journey begins here'};
  let active='river', ticking=false;
- const update=()=>{
-  const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
-  const p=Math.min(1,Math.max(0,scrollY/max));
-  root.style.setProperty('--journey-progress',p.toFixed(4));
-  // Select the animal section crossing the middle of the viewport, then scrub its real footage.
-  const marker=innerHeight*.52;
-  let current=null;
-  for(const section of animalSections){const r=section.getBoundingClientRect();if(r.top<=marker&&r.bottom>=marker){current=section;break}}
-  animalVideos.forEach(v=>v.classList.remove('is-active'));
-  if(current){
-   const video=document.getElementById('animal-'+current.dataset.animal);
-   if(video){
-    video.classList.add('is-active');
-    if(video.readyState>=1&&Number.isFinite(video.duration)&&video.duration>0){
-     const r=current.getBoundingClientRect();
-     const progress=Math.min(1,Math.max(0,(marker-r.top)/Math.max(1,r.height)));
-     const target=progress*Math.max(0,video.duration-.04);
-     if(Math.abs(video.currentTime-target)>.075){try{video.currentTime=target}catch(e){}}
-    }
-   }
-  }
-  ticking=false;
- };
+ const update=()=>{const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);const p=Math.min(1,Math.max(0,scrollY/max));root.style.setProperty('--journey-progress',p.toFixed(4));ticking=false};
  const setScene=(key)=>{if(!key||key===active)return;active=key;layers.forEach(el=>el.classList.toggle('is-active',el.classList.contains('scene-'+key)));if(label)label.textContent=names[key]||'Sundarban River Journey'};
  const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){setScene(e.target.dataset.scene)}})},{rootMargin:'-42% 0px -42% 0px',threshold:0});
  scenes.forEach(s=>io.observe(s));
- animalVideos.forEach(v=>v.addEventListener('loadedmetadata',()=>{if(!ticking){requestAnimationFrame(update);ticking=true}}));
  addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(update);ticking=true}},{passive:true});
  addEventListener('resize',update);update();
  const menuButton=document.querySelector('.menu-toggle'),nav=document.querySelector('#main-nav');
  if(menuButton&&nav){menuButton.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menuButton.setAttribute('aria-expanded','false')}));}
 })();
-</script><script>
-(()=>{
- document.body.classList.add('has-reveal');
- const reveal=document.querySelectorAll('.section-head,.card,.detail-card,.contact-panel');
- const io=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-   if(e.isIntersecting)e.target.classList.add('is-revealed');
-   else e.target.classList.remove('is-revealed');
-  });
- },{rootMargin:'0px 0px -8% 0px',threshold:.08});
- reveal.forEach(el=>io.observe(el));
-})();
-</script><script>
-(()=>{
- const phone='919123025329';
- document.querySelectorAll('.booking-form').forEach(form=>form.addEventListener('submit',e=>{
-  e.preventDefault(); const data=new FormData(form); const lines=[`SUNDARBAN TRAVEL — ${form.dataset.kind||'Booking Enquiry'}`];
-  for(const [key,value] of data.entries()){if(String(value).trim())lines.push(`${key.replace(/[_-]/g,' ')}: ${value}`)}
-  lines.push('Please contact me to confirm availability, final rate and booking details.');
-  const url=`https://wa.me/${phone}?text=${encodeURIComponent(lines.join('\n'))}`;
-  window.open(url,'_blank','noopener');
- }));
-})();
 </script>
-
-<script id="digital-reception-assistant">
-(()=>{
- const answers={
-  resort:"To book a resort, open BOOK YOUR RESORT, review the available stay details and send the hotel booking enquiry. Our team will confirm the property, room availability and final rate.",
-  boat:"Open BOOK YOUR BOAT TRIP to compare boat sizes and hire options. You can send an hourly or full-day boat enquiry from the Boat Trips page.",
-  package:"Open BOOK YOUR PACKAGE TOUR to explore the STR and SBR tour options and their durations. Each package has its own details page and booking enquiry.",
-  photography:"The Photography Special Package is for visitors who want a dedicated river and wildlife photography experience. Open its details page to send your enquiry.",
-  night:"NIGHT RIVER STAY is a riverside overnight experience. Open its details page to review the stay information and contact the team.",
-  customise:"Yes. Open CUSTOMISE YOUR SUNDARBAN TRIP and tell us your preferred dates, duration, route, stay and boat requirements. The team can discuss a trip plan with you.",
-  permission:"The current website information lists forest permission at ₹1,000 and one government-required guide at ₹1,000. Please confirm the applicable requirements and final amount with the team before travel.",
-  shop:"Open SUNDARBAN SHOP to enquire about Sundarban honey and local handmade products. Product availability and prices are confirmed by the team.",
-  contact:"You can contact the booking team on WhatsApp at +91 91230 25329. You can also send an enquiry using the forms on the relevant service pages."
- };
- const select=document.getElementById('receptionQuestion'),typed=document.getElementById('receptionTypedQuestion'),answer=document.getElementById('receptionAnswer'),ask=document.getElementById('askReception');
- function reply(){
-  const key=select?.value;const q=(typed?.value||'').trim().toLowerCase();
-  let result=key?answers[key]:'';
-  if(!result&&q){
-   if(/resort|hotel|room|stay/.test(q))result=answers.resort;
-   else if(/boat|launch|vessel/.test(q))result=answers.boat;
-   else if(/package|tour|str|sbr|route/.test(q))result=answers.package;
-   else if(/photo|camera|photography/.test(q))result=answers.photography;
-   else if(/night|overnight/.test(q))result=answers.night;
-   else if(/custom|plan|itinerary/.test(q))result=answers.customise;
-   else if(/permission|guide|forest/.test(q))result=answers.permission;
-   else if(/shop|honey|souvenir|product/.test(q))result=answers.shop;
-   else if(/contact|phone|whatsapp|call|booking/.test(q))result=answers.contact;
-   else result="Thank you for your question. I can help with resorts, boats, tour packages, photography trips, night stays, custom trips, forest permissions and shop enquiries. For anything else, please WhatsApp our team at +91 91230 25329.";
-  }
-  if(answer)answer.textContent=result||"Please choose a question or type what you would like to know.";
- }
- ask?.addEventListener('click',reply);
- select?.addEventListener('change',()=>{if(select.value){typed.value='';reply()}});
- typed?.addEventListener('keydown',e=>{if(e.key==='Enter')reply()});
- let greeted=false;
- function speakGreeting(){
-  if(greeted)return;greeted=true;
-  const text="How can I help you today?";
-  const greeting=document.getElementById('receptionGreeting');if(greeting)greeting.textContent=text;
-  if('speechSynthesis' in window){
-   try{speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang='en-IN';utterance.rate=.92;utterance.pitch=1.02;speechSynthesis.speak(utterance)}catch(e){}
-  }
- }
- window.addEventListener('scroll',()=>{
-  const section=document.getElementById('journey-stops');
-  const contactStop=document.querySelector('.journey-stop[data-stop="contact"]');
-  if(!section||!contactStop)return;
-  const rect=contactStop.getBoundingClientRect();
-  if(rect.top<innerHeight*.72&&rect.bottom>innerHeight*.18)speakGreeting();
- },{passive:true});
-})();
-</script>
-<script id="section-navigation">
-(()=>{document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const target=document.querySelector(a.getAttribute('href'));if(target){document.body.classList.remove('show-detail');}});})();
-</script>
-<script id="reversible-scroll-motion">
-(()=>{const items=[...document.querySelectorAll('.reveal-card,.reveal-panel')];if(!items.length)return;const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce){items.forEach(el=>el.style.setProperty('--reveal','1'));return;}let ticking=false;const update=()=>{ticking=false;const vh=window.innerHeight||800;for(const el of items){const r=el.getBoundingClientRect();if(r.bottom<-80||r.top>vh+80){el.classList.remove('is-near');continue;}const start=vh*.88,end=vh*.22;const p=Math.max(0,Math.min(1,(start-r.top)/(start-end)));el.style.setProperty('--reveal',p.toFixed(3));el.classList.toggle('is-near',p>.12&&p<.98);}};const request=()=>{if(!ticking){ticking=true;requestAnimationFrame(update);}};window.addEventListener('scroll',request,{passive:true});window.addEventListener('resize',request,{passive:true});update();})();
-</script>
-</body></html>
+</body>
+</html>
