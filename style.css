@@ -79,3 +79,23 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .hero-copy{opacity:1!important;transform:none!important;visibility:visible!important}
 .hero-copy .eyebrow{opacity:1!important;visibility:visible!important}
 .hero-copy .text-link{opacity:1!important;visibility:visible!important;z-index:8}
+
+/* Hero cinematic timeline: lock the composition to the viewport while the story advances with scroll. */
+.hero{height:260svh!important;position:relative;overflow:clip}
+.hero-stage{position:sticky;top:0;height:100svh;min-height:600px;overflow:hidden}
+.hero-forest,.hero-river,.hero-river-glint,.hero-bank,.hero-wildlife,.hero-tiger,.hero-vignette{position:absolute}
+.hero-forest{inset:-3%;background-image:linear-gradient(180deg,#13251b30,#06140d80),url('https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=2200&q=90');background-position:center;background-size:cover;will-change:transform}
+.hero-river{left:-5%;right:-5%;bottom:-2%;height:48%;clip-path:polygon(0 12%,16% 24%,36% 9%,55% 21%,77% 8%,100% 20%,100% 100%,0 100%);background:linear-gradient(180deg,#637b6b 0%,#34564d 24%,#102e29 100%);will-change:transform}
+.hero-river-glint{bottom:3%;height:35%;background:repeating-linear-gradient(178deg,transparent 0 17px,#d4d5ad55 18px 19px,transparent 20px 33px);opacity:.3;will-change:transform}
+.hero-bank{bottom:15%;height:28%;left:-3%;right:-3%;background:linear-gradient(0deg,#18271a,#4a5737 65%,transparent);clip-path:polygon(0 42%,17% 17%,36% 38%,53% 12%,76% 37%,100% 18%,100% 100%,0 100%)}
+.hero-wildlife{inset:0;pointer-events:none}
+.hero-tiger{will-change:transform,opacity}
+.deer,.boar{will-change:transform,opacity}
+.hero-copy{top:16.5%;left:10%;z-index:8;opacity:1!important;visibility:visible}
+.hero-copy .eyebrow{opacity:1!important;visibility:visible}
+.hero-copy .text-link{position:absolute;left:0;top:calc(100svh - 150px);z-index:10;white-space:nowrap}
+.hero-caption{bottom:32px;z-index:8}
+.hero-progress{z-index:9}
+.hero-progress span{transition:none}
+@media(max-width:850px){.hero{height:245svh!important}.hero-copy{top:14%;left:7%}.hero-copy .text-link{top:calc(100svh - 120px)}}
+@media(max-width:520px){.hero{height:230svh!important}.hero-stage{min-height:560px}.hero-copy{top:13%;left:7%}.hero-copy .text-link{top:calc(100svh - 92px)}}
