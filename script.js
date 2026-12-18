@@ -18,3 +18,19 @@ const hero=document.querySelector('.hero');if(hero&&!reduce){let busy=false;wind
 })();
 /* Enquiry form: prepares a customer request locally until the business contact channel is configured. */
 document.querySelectorAll('.enquiry-form').forEach(form=>form.addEventListener('submit',async event=>{event.preventDefault();if(!form.reportValidity())return;const data=new FormData(form);const lines=['Sundarban Travel enquiry',...Array.from(data.entries()).filter(([k])=>k!=='notes').map(([k,v])=>k+': '+v),data.get('notes')?'Notes: '+data.get('notes'):''];const message=lines.join('\\n');const status=form.querySelector('.form-status');try{await navigator.clipboard.writeText(message);status.textContent='Your enquiry summary has been copied. The website still needs the official WhatsApp/email connection before this request can be sent directly.'}catch{status.textContent='Your enquiry details are ready. Please copy the details from the form; online sending needs the official WhatsApp/email connection.'}}));
+
+/* Scroll-controlled camera cues for food, night river and honey scenes. */
+if(!reduce){
+ let framePending=false;
+ const sceneProgress=()=>{
+  const food=document.querySelector('.food'),boat=document.querySelector('.night'),honey=document.querySelector('.honey');
+  const progress=(el)=>{if(!el)return 0;const r=el.getBoundingClientRect();return Math.max(0,Math.min(1,(window.innerHeight-r.top)/(window.innerHeight+r.height)))};
+  const fp=progress(food),bp=progress(boat),hp=progress(honey);
+  if(food)food.style.setProperty('--food-pullback',(1-fp*.18).toFixed(3));
+  if(boat)boat.style.setProperty('--boat-reveal',(0.88+bp*.12).toFixed(3));
+  if(honey){honey.style.setProperty('--honey-fill',(12+hp*70)+'%');honey.style.setProperty('--jar-reveal',(0.86+hp*.14).toFixed(3))}
+  framePending=false;
+ };
+ window.addEventListener('scroll',()=>{if(!framePending){framePending=true;requestAnimationFrame(sceneProgress)}},{passive:true});
+ window.addEventListener('resize',sceneProgress);sceneProgress();
+}
