@@ -10,3 +10,8 @@
 .honey-fill{height:var(--honey-fill,24%);transition:height .12s linear}
 .honey-jar{transform:scale(var(--jar-reveal,1));transform-origin:center bottom}
 @media(prefers-reduced-motion:reduce){.food-plate-wrap,.night-boat-scene,.honey-fill{transition:none!important}}
+
+/* Keyboard accessibility */
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #d4b46f;outline-offset:4px}
+.menu-toggle{cursor:pointer}
+@media(forced-colors:active){a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid CanvasText}}
