@@ -1,22 +1,27 @@
-SUNDARBAN TRAVEL — HOMEPAGE V2 PROTOTYPE
+# Sundarban Travel — cinematic website build
 
-Fresh homepage prototype, created separately from the previously deployed site.
+A responsive static website for the Sundarban Travel project.
 
-Includes:
-- Homepage sections in the approved order
-- Responsive desktop/mobile layout
-- Scroll reveal effects and mobile navigation
-- Food dish selector
-- Explore links to planned detail pages
+## Pages
+- `index.html` — cinematic homepage and all approved homepage sections
+- `hotel-resort.html`, `boat-ride.html`, `package-tour.html`, `luxury-package.html`
+- `night-river-stay.html`, `photography-package.html`, `honey.html`, `food-experience.html`
+- `gallery.html`, `blog.html`, `about.html`, `contact.html`
 
-Not yet finished:
-- All images are generic remote placeholders, not verified Sundarban photographs.
-- Hero tiger scene and true cinematic/parallax animation are not implemented.
-- Food animation is a basic rotating plate and selector, not the agreed scroll-controlled sequence.
-- Night River Stay camera pull-back and full side-view boat reveal are not implemented.
-- Honey scroll-fill/rotation and final Sundarban Travel branded jar label are not implemented.
-- Detail pages, booking/enquiry backend, SEO structured data and deployment are not included.
-- The Why Us content must be checked against real services before publishing.
+## Technical features
+- Responsive mobile and desktop layouts
+- Scroll reveal, animated hero scene, river-night boat illustration and honey jar presentation
+- Food experience selector with six dishes
+- Dedicated experience pages and enquiry form UI
+- Reduced-motion support, page titles, descriptions, basic TravelAgency structured data
+- No external JavaScript framework
 
-Preview: open index.html in a browser.
-Do not publish this prototype as the finished site without completing the items above.
+## Important launch checklist
+This is a front-end website build, not a live booking platform. Enquiry forms currently prepare a local request summary; they do not send customer data to a business inbox or WhatsApp until the real business contact endpoint is connected.
+The project context did not contain confirmed business phone/WhatsApp/email, exact rates, room/boat facilities, product jar size, delivery terms or verified service inclusions. These have deliberately not been invented.
+The current photographs are illustrative remote stock-image URLs, not verified photographs of Sundarban locations or the user's own boat, rooms, food, wildlife encounters or honey product. Replace them with approved real business photographs before launch.
+Wildlife and cinematic motion are currently a CSS/photographic visual concept, not a frame-accurate 3D animation. The final bespoke tiger/deer/boar/crocodile sequence and food-to-night-boat camera transition require dedicated image/video layers and further visual QA.
+Check every image URL, spelling, mobile viewport, page link and content claim before launch.
+
+## Deployment
+Cloudflare Pages can deploy this static project from the GitHub repository. Merge the reviewed website branch into `main` only after checking the preview.
