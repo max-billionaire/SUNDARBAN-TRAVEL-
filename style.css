@@ -74,3 +74,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
  .hero-copy{top:14%;left:7%;max-width:88%}
  .hero-copy .text-link{top:calc(100svh - 112px)}
 }
+
+/* Keep the hero copy visible even if the scroll animation controller has not initialized. */
+.hero-copy{opacity:1!important;transform:none!important;visibility:visible!important}
+.hero-copy .eyebrow{opacity:1!important;visibility:visible!important}
+.hero-copy .text-link{opacity:1!important;visibility:visible!important;z-index:8}
