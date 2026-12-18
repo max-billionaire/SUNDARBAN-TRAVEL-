@@ -34,3 +34,65 @@ if(!reduce){
  window.addEventListener('scroll',()=>{if(!framePending){framePending=true;requestAnimationFrame(sceneProgress)}},{passive:true});
  window.addEventListener('resize',sceneProgress);sceneProgress();
 }
+
+/* Hero storyboard: 0–22% quiet riverbank, 22–48% tiger appears, 48–70% leap,
+   58–82% deer flees then boar, 82–100% frontal tiger hold. */
+(()=> {
+ const hero=document.querySelector('.hero'),stage=hero?.querySelector('.hero-stage');
+ if(!hero||!stage)return;
+ const tiger=stage.querySelector('.hero-tiger'),copy=stage.querySelector('.hero-copy');
+ const deer=stage.querySelector('.deer'),boar=stage.querySelector('.boar');
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let userHasScrolled=false,lastScroll=window.scrollY,raf=0,idleProgress=0,lastFrame=0,autoFrame=0;
+ const clamp=(v)=>Math.max(0,Math.min(1,v));
+ const ease=(a,b,p)=>{const t=clamp((p-a)/(b-a));return t*t*(3-2*t)};
+ function paint(p){
+  p=clamp(p);stage.style.setProperty('--scene-progress',p.toFixed(4));
+  const tigerIn=ease(.20,.47,p),leap=ease(.43,.66,p),settle=ease(.68,.88,p);
+  tiger.style.opacity=String(Math.min(1,tigerIn*1.25));
+  tiger.style.transform='translate3d('+((1-tigerIn)*12-(1-settle)*4)+'%, '+((1-tigerIn)*17-leap*5)+'%,0) scale('+(0.62+tigerIn*.36+leap*.12-settle*.10)+')';
+  tiger.style.filter='drop-shadow(0 18px 35px #000a) brightness('+(0.78+tigerIn*.22)+')';
+  const deerIn=ease(.08,.19,p)*(1-ease(.56,.70,p));
+  const boarIn=ease(.12,.25,p)*(1-ease(.69,.82,p));
+  deer.style.opacity=String(deerIn*.92);
+  deer.style.transform='translate3d('+(-ease(.55,.69,p)*120)+'%,0,0) scale('+(0.78+deerIn*.16)+')';
+  boar.style.opacity=String(boarIn*.9);
+  boar.style.transform='translate3d('+(-ease(.68,.82,p)*120)+'%,0,0) scale('+(0.82+boarIn*.12)+')';
+  const textIn=ease(.24,.42,p);
+  copy.style.opacity=String(textIn);
+  copy.style.transform='translateY('+(22*(1-textIn))+'px)';
+  copy.querySelector('.eyebrow').style.opacity=String(textIn);
+  stage.dataset.scene=p>.84?'final':p>.48?'tiger':'riverbank';
+  if(reduce){tiger.style.opacity='1';tiger.style.transform='none';copy.style.opacity='1';copy.style.transform='none';}
+ }
+ function scrollProgress(){
+  const rect=hero.getBoundingClientRect();
+  const range=Math.max(1,hero.offsetHeight-stage.offsetHeight);
+  return clamp(-rect.top/range);
+ }
+ function updateFromScroll(){
+  if(userHasScrolled)paint(scrollProgress());
+ }
+ function onScroll(){
+  const y=window.scrollY;
+  if(Math.abs(y-lastScroll)>1){userHasScrolled=true;cancelAnimationFrame(autoFrame);updateFromScroll();}
+  lastScroll=y;
+ }
+ window.addEventListener('scroll',onScroll,{passive:true});
+ window.addEventListener('resize',()=>{if(userHasScrolled)updateFromScroll()},{passive:true});
+ if(reduce){paint(1);return;}
+ // A gentle opening sequence begins automatically; touching the page hands control to scroll.
+ const start=performance.now();
+ function autoPlay(now){
+  if(userHasScrolled)return;
+  const elapsed=(now-start)/1000;
+  const p=clamp(elapsed/13);
+  paint(p);
+  if(p<1)autoFrame=requestAnimationFrame(autoPlay);
+ }
+ autoFrame=requestAnimationFrame(autoPlay);
+ if('IntersectionObserver'in window){
+  const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting&&!userHasScrolled){if(!autoFrame)autoFrame=requestAnimationFrame(autoPlay)}else if(!e.isIntersecting)cancelAnimationFrame(autoFrame)}),{threshold:.01});
+  io.observe(hero);
+ }
+})();
