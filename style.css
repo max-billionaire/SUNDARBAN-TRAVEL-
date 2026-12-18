@@ -61,3 +61,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
  .hero-scene-note{display:none}
 }
 @media(prefers-reduced-motion:reduce){.hero-forest,.hero-river,.hero-river-glint,.hero-bank,.hero-tiger,.deer,.boar,.hero-copy{transform:none!important;transition:none!important}}
+
+/* Hero typography placement refinement: headline sits just below the brand header;
+   the scroll invitation is independently anchored in the lower part of the viewport. */
+.hero-copy{top:16.5%;left:10%;max-width:550px}
+.hero-copy .text-link{position:absolute;left:0;top:calc(100svh - 245px);white-space:nowrap}
+@media(max-width:850px){
+ .hero-copy{top:15%;left:7%;max-width:86%}
+ .hero-copy .text-link{top:calc(100svh - 150px)}
+}
+@media(max-width:520px){
+ .hero-copy{top:14%;left:7%;max-width:88%}
+ .hero-copy .text-link{top:calc(100svh - 112px)}
+}
