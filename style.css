@@ -61,3 +61,30 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
  .hero-scene-note{display:none}
 }
 @media(prefers-reduced-motion:reduce){.hero-forest,.hero-river,.hero-river-glint,.hero-bank,.hero-tiger,.deer,.boar,.hero-copy{transform:none!important;transition:none!important}}
+
+/* REAL SUNDARBAN HERO — complete photographic scenes, never floating animal cut-outs. */
+.hero{height:235svh;min-height:0;position:relative;overflow:clip;background:#071710;color:#fff;isolation:isolate}
+.hero-stage{position:sticky;top:0;height:100svh;min-height:580px;overflow:hidden;background:#10251c}
+.hero-scenes,.hero-scene{position:absolute;inset:0;margin:0}
+.hero-scene{opacity:0;background-size:cover;background-position:center center;transform:scale(1.04);will-change:opacity,transform;transition:opacity .7s ease}
+.scene-river{background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Mangrove_and_river_in_Sundarbans.JPG/2560px-Mangrove_and_river_in_Sundarbans.JPG');background-position:center 55%}
+.scene-deer{background-image:url('https://upload.wikimedia.org/wikipedia/commons/4/4b/Spotted_deer_grazing_in_Sundarbans_mangrove_forest.jpg');background-position:center 54%}
+.scene-boar{background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Wild_boar_by_Tisha_Mukherjee_07.jpg/2560px-Wild_boar_by_Tisha_Mukherjee_07.jpg');background-position:center 52%}
+.scene-croc{background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Saltwater_Crocodiles_of_Sundarbans_01.jpg/2560px-Saltwater_Crocodiles_of_Sundarbans_01.jpg');background-position:center 60%}
+.scene-tiger{background-image:url('https://upload.wikimedia.org/wikipedia/commons/4/42/Royal_Bengal_Tiger_in_Sundarbans_National_Park.jpg');background-position:center 48%}
+.hero-atmosphere{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,#071710c9 0%,#07171070 42%,transparent 78%),linear-gradient(0deg,#071710a8 0%,transparent 48%),linear-gradient(180deg,#07171050 0%,transparent 22%)}
+.hero-copy{z-index:4;left:10%;top:34%;max-width:550px;opacity:0;transform:translateY(18px);animation:none}
+.hero-copy .eyebrow{opacity:0;transition:opacity .7s}
+.hero-caption{z-index:4}
+.hero-progress{z-index:5}
+.hero-progress span{width:0;animation:none;transition:width .08s linear}
+.hero-scene-label{position:absolute;z-index:4;right:6%;bottom:58px;color:#e0c98e;font-size:8px;letter-spacing:2.2px;text-transform:uppercase}
+.hero-photo-credits{display:none}
+.photo-credits{padding:18px 0 0;border-top:1px solid #ffffff24;color:#aebbb1;font-size:10px}
+.photo-credits summary{cursor:pointer;color:#d4bd86;letter-spacing:1px;text-transform:uppercase}
+.photo-credits p{max-width:850px;line-height:1.8}
+.photo-credits nav{display:flex;gap:15px;flex-wrap:wrap}
+.photo-credits a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:850px){.hero{height:220svh}.hero-stage{min-height:540px}.hero-copy{left:7%;top:18%;max-width:88%}.hero-tiger{display:none}.hero-atmosphere{background:linear-gradient(180deg,#071710a8 0%,#07171060 45%,transparent 75%),linear-gradient(0deg,#071710b8,transparent 50%)}.hero-scene{background-position:center center}.hero-scene-label{right:7%;bottom:35px;font-size:7px}}
+@media(max-width:520px){.hero{height:205svh}.hero-copy{top:18%;left:7%;max-width:88%}.hero-copy h1{font-size:clamp(46px,11vw,62px)}.hero-copy>p:not(.eyebrow){max-width:280px;font-size:12px}.hero-scene-label{display:none}}
+@media(prefers-reduced-motion:reduce){.hero-scene{transition:none;transform:none!important}}
