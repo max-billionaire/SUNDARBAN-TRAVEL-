@@ -35,64 +35,58 @@ if(!reduce){
  window.addEventListener('resize',sceneProgress);sceneProgress();
 }
 
-/* Hero storyboard: 0–22% quiet riverbank, 22–48% tiger appears, 48–70% leap,
-   58–82% deer flees then boar, 82–100% frontal tiger hold. */
+
+/* One continuous scroll-controlled hero sequence. Scroll position is the camera timeline. */
 (()=> {
  const hero=document.querySelector('.hero'),stage=hero?.querySelector('.hero-stage');
  if(!hero||!stage)return;
- const tiger=stage.querySelector('.hero-tiger'),copy=stage.querySelector('.hero-copy');
- const deer=stage.querySelector('.deer'),boar=stage.querySelector('.boar');
+ const tiger=stage.querySelector('.hero-tiger'),deer=stage.querySelector('.deer'),boar=stage.querySelector('.boar');
+ const forest=stage.querySelector('.hero-forest'),river=stage.querySelector('.hero-river'),glint=stage.querySelector('.hero-river-glint'),bank=stage.querySelector('.hero-bank');
+ const progressBar=stage.querySelector('.hero-progress span');
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- let userHasScrolled=false,lastScroll=window.scrollY,raf=0,idleProgress=0,lastFrame=0,autoFrame=0;
- const clamp=(v)=>Math.max(0,Math.min(1,v));
+ const clamp=v=>Math.max(0,Math.min(1,v));
  const ease=(a,b,p)=>{const t=clamp((p-a)/(b-a));return t*t*(3-2*t)};
- function paint(p){
-  p=clamp(p);stage.style.setProperty('--scene-progress',p.toFixed(4));
-  const tigerIn=ease(.20,.47,p),leap=ease(.43,.66,p),settle=ease(.68,.88,p);
-  tiger.style.opacity=String(Math.min(1,tigerIn*1.25));
-  tiger.style.transform='translate3d('+((1-tigerIn)*12-(1-settle)*4)+'%, '+((1-tigerIn)*17-leap*5)+'%,0) scale('+(0.62+tigerIn*.36+leap*.12-settle*.10)+')';
-  tiger.style.filter='drop-shadow(0 18px 35px #000a) brightness('+(0.78+tigerIn*.22)+')';
-  const deerIn=ease(.08,.19,p)*(1-ease(.56,.70,p));
-  const boarIn=ease(.12,.25,p)*(1-ease(.69,.82,p));
-  deer.style.opacity=String(deerIn*.92);
-  deer.style.transform='translate3d('+(-ease(.55,.69,p)*120)+'%,0,0) scale('+(0.78+deerIn*.16)+')';
-  boar.style.opacity=String(boarIn*.9);
-  boar.style.transform='translate3d('+(-ease(.68,.82,p)*120)+'%,0,0) scale('+(0.82+boarIn*.12)+')';
-  const textIn=ease(.24,.42,p);
-  copy.style.opacity=String(textIn);
-  copy.style.transform='translateY('+(22*(1-textIn))+'px)';
-  copy.querySelector('.eyebrow').style.opacity=String(textIn);
-  stage.dataset.scene=p>.84?'final':p>.48?'tiger':'riverbank';
-  if(reduce){tiger.style.opacity='1';tiger.style.transform='none';copy.style.opacity='1';copy.style.transform='none';}
+ let userInteracted=false,raf=0,autoRaf=0,lastY=window.scrollY;
+ function draw(p){
+  p=clamp(p);stage.style.setProperty('--scene-progress',p);
+  // Establishing riverbank, then the tiger advances from the forest and settles front-facing.
+  forest.style.transform='scale('+(1.04+p*.10)+') translate3d('+(p*-1.2)+'%,0,0)';
+  river.style.transform='translate3d(0,'+(p*-3)+'%,0) scale('+(1+p*.025)+')';
+  glint.style.transform='translate3d('+(p*-3)+'%,0,0)';
+  bank.style.transform='translate3d(0,'+(p*-1.5)+'%,0)';
+  const reveal=ease(.28,.58,p),approach=ease(.48,.76,p),hold=ease(.76,.91,p);
+  tiger.style.opacity=String(reveal);
+  tiger.style.transform='translate3d('+(12*(1-reveal)-3*hold)+'%, '+(18*(1-reveal)-4*approach)+'%,0) scale('+(0.68+.28*reveal+.12*approach-.10*hold)+')';
+  // Wildlife exits in the agreed order: deer first, boar a little later.
+  const deerVisible=ease(.07,.18,p)*(1-ease(.55,.68,p));
+  const boarVisible=ease(.12,.24,p)*(1-ease(.67,.80,p));
+  deer.style.opacity=String(deerVisible);
+  deer.style.transform='translate3d('+(-125*ease(.55,.68,p))+'%,0,0) scale('+(0.8+.12*deerVisible)+')';
+  boar.style.opacity=String(boarVisible);
+  boar.style.transform='translate3d('+(-125*ease(.67,.80,p))+'%,0,0) scale('+(0.82+.1*boarVisible)+')';
+  stage.dataset.scene=p<.25?'riverbank':p<.53?'wildlife':p<.82?'tiger-arrival':'tiger-hold';
+  if(progressBar)progressBar.style.width=(p*100)+'%';
  }
- function scrollProgress(){
-  const rect=hero.getBoundingClientRect();
-  const range=Math.max(1,hero.offsetHeight-stage.offsetHeight);
-  return clamp(-rect.top/range);
- }
- function updateFromScroll(){
-  if(userHasScrolled)paint(scrollProgress());
+ function getProgress(){
+  const r=hero.getBoundingClientRect(),range=Math.max(1,hero.offsetHeight-stage.offsetHeight);
+  return clamp(-r.top/range);
  }
  function onScroll(){
   const y=window.scrollY;
-  if(Math.abs(y-lastScroll)>1){userHasScrolled=true;cancelAnimationFrame(autoFrame);updateFromScroll();}
-  lastScroll=y;
+  if(Math.abs(y-lastY)>1){userInteracted=true;cancelAnimationFrame(autoRaf);if(!raf)raf=requestAnimationFrame(()=>{draw(getProgress());raf=0})}
+  lastY=y;
  }
  window.addEventListener('scroll',onScroll,{passive:true});
- window.addEventListener('resize',()=>{if(userHasScrolled)updateFromScroll()},{passive:true});
- if(reduce){paint(1);return;}
- // A gentle opening sequence begins automatically; touching the page hands control to scroll.
- const start=performance.now();
- function autoPlay(now){
-  if(userHasScrolled)return;
-  const elapsed=(now-start)/1000;
-  const p=clamp(elapsed/13);
-  paint(p);
-  if(p<1)autoFrame=requestAnimationFrame(autoPlay);
+ window.addEventListener('resize',()=>draw(getProgress()),{passive:true});
+ if(reduce){draw(1);return}
+ // If a visitor waits, the opening sequence plays gently; the first scroll takes over immediately.
+ const started=performance.now();
+ function autoplay(now){
+  if(userInteracted)return;
+  const p=clamp((now-started)/18000);
+  draw(p);
+  if(p<1)autoRaf=requestAnimationFrame(autoplay);
  }
- autoFrame=requestAnimationFrame(autoPlay);
- if('IntersectionObserver'in window){
-  const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting&&!userHasScrolled){if(!autoFrame)autoFrame=requestAnimationFrame(autoPlay)}else if(!e.isIntersecting)cancelAnimationFrame(autoFrame)}),{threshold:.01});
-  io.observe(hero);
- }
+ autoRaf=requestAnimationFrame(autoplay);
+ draw(0);
 })();
